@@ -282,7 +282,7 @@ export class Game {
   // ------------------------------------------------------------ online
   private openOnline() {
     this.ui.show('online');
-    if (this.net) return;
+    if (this.net) { if (this.net.status === 'offline') this.net.connect(); return; }   // retry after a failed wake-up
     const net = (this.net = new Net());
     net.onStatus = (s, detail) => this.ui.conn(s, detail);
     net.onMsg = (m) => this.onNet(m);

@@ -26,13 +26,16 @@ export class Net {
   private tries = 0;
   private pingT = 0;
   private droppedAt = 0;
+  private everOnline = false;   // a free Render server may be asleep before the first connection
   readonly url: string | null = serverUrl();
 
   connect() {
     if (!this.url) { this.set('offline', 'NO SERVER CONFIGURED FOR THIS BUILD'); return; }
     if (this.ws && this.ws.readyState <= WebSocket.OPEN) return;
     this.want = true;
-    this.set(this.droppedAt ? 'reconnecting' : 'connecting');
+    // Wake a sleeping free-tier server with a plain HTTP request (its health check) while the socket tries.
+    if (!this.everOnline && !this.droppedAt) void fetch(this.url.replace(/^ws/, 'http').replace(/\/$/, '') + '/health', { mode: 'no-cors' }).catch(() => {});
+    this.set(this.droppedAt ? 'reconnecting' : 'connecting', this.droppedAt && !this.everOnline ? 'WAKING UP THE SERVER… (UP TO A MINUTE)' : undefined);
     let ws: WebSocket;
     try { ws = new WebSocket(this.url); } catch { this.set('offline', 'BAD SERVER ADDRESS'); return; }
     this.ws = ws;
@@ -45,7 +48,7 @@ export class Net {
       try { m = JSON.parse(String(e.data)); } catch { return; }
       if (m.t === 'welcome') {
         this.id = m.id; sessionStorage.setItem('mq_token', m.token);
-        this.droppedAt = 0; this.set('online');
+        this.droppedAt = 0; this.everOnline = true; this.set('online');
         clearInterval(this.pingT);
         this.pingT = window.setInterval(() => this.send({ t: 'ping', ts: performance.now(), rtt: Math.round(this.rtt) }), 1000);
       }
@@ -58,9 +61,15 @@ export class Net {
       this.ws = null;
       if (!this.want) { this.set('offline'); return; }
       if (!this.droppedAt) this.droppedAt = performance.now();
-      // Keep retrying for the server's 20 s grace period, then give up honestly.
-      if (performance.now() - this.droppedAt > 18000) { this.droppedAt = 0; this.set('offline', 'LOST CONNECTION TO THE SERVER'); return; }
-      this.set('reconnecting');
+      // Mid-game drops: retry within the server's 20 s grace period. First connection: a sleeping
+      // free server can take about a minute to wake, so keep trying for 90 s. Then give up honestly.
+      const limit = this.everOnline ? 18000 : 90000;
+      if (performance.now() - this.droppedAt > limit) {
+        this.droppedAt = 0; this.tries = 0;
+        this.set('offline', this.everOnline ? 'LOST CONNECTION TO THE SERVER' : 'SERVER NOT REACHABLE — OPEN PLAY ONLINE AGAIN TO RETRY');
+        return;
+      }
+      this.set('reconnecting', this.everOnline ? undefined : 'WAKING UP THE SERVER… (UP TO A MINUTE)');
       setTimeout(() => this.want && this.connect(), Math.min(3000, 400 * 2 ** this.tries++));
     };
   }
