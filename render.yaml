@@ -5,9 +5,8 @@ services:
     name: maqlouba-server
     runtime: node
     plan: free
-    rootDir: maqlouba
     buildCommand: npm ci --omit=dev
-    startCommand: node server/index.ts
+    startCommand: npm start
     healthCheckPath: /health
     envVars:
       - key: NODE_VERSION
