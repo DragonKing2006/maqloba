@@ -1,0 +1,26 @@
+# Fly.io config for the Maqlouba multiplayer server (WebSockets supported). Deploy: flyctl launch --copy-config && flyctl deploy
+app = "maqlouba-server"
+primary_region = "fra"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PORT = "8080"
+  ALLOWED_ORIGINS = "*.itch.zone,*.itch.io,*.github.io,http://localhost:5288,http://localhost:4188"
+  HEAT_SECONDS = "180"
+  RECONNECT_GRACE = "20"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "suspend"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    grace_period = "10s"
+    interval = "30s"
+    method = "GET"
+    path = "/health"
+    timeout = "5s"

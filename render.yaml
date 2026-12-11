@@ -1,0 +1,18 @@
+# Render.com blueprint for the Maqlouba multiplayer server (free plan; WebSockets supported).
+# Dashboard: New + > Blueprint > pick this repository. The browser game itself goes to itch.io.
+services:
+  - type: web
+    name: maqlouba-server
+    runtime: node
+    plan: free
+    rootDir: maqlouba
+    buildCommand: npm ci --omit=dev
+    startCommand: node server/index.ts
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: ALLOWED_ORIGINS
+        value: "*.itch.zone,*.itch.io,*.github.io,http://localhost:5288,http://localhost:4188"
+      - key: HEAT_SECONDS
+        value: "180"

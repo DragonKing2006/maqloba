@@ -1,0 +1,973 @@
+{
+ "game": "MAQLOUBA",
+ "generated": "2026-12-11",
+ "total_bytes": 18588863,
+ "files": [
+  {
+   "file": "assets/audio/CREDITS.txt",
+   "bytes": 810,
+   "source": "OpenGameArt CC0 packs (see ASSET_CREDITS.md)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/cooking/boiling_loop.m4a",
+   "bytes": 123535,
+   "source": "OpenGameArt CC0 packs (see ASSET_CREDITS.md)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/cooking/bubble_pop.m4a",
+   "bytes": 7094,
+   "source": "OpenGameArt CC0 packs (see ASSET_CREDITS.md)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/cooking/bubbles_loop.m4a",
+   "bytes": 65173,
+   "source": "OpenGameArt CC0 packs (see ASSET_CREDITS.md)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/cooking/chops_fast.m4a",
+   "bytes": 29848,
+   "source": "DavidW (OpenGameArt)",
+   "license": "CC-BY 3.0"
+  },
+  {
+   "file": "assets/audio/cooking/cut_1.m4a",
+   "bytes": 41032,
+   "source": "OpenGameArt CC0 packs (see ASSET_CREDITS.md)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/cooking/cut_2.m4a",
+   "bytes": 41593,
+   "source": "OpenGameArt CC0 packs (see ASSET_CREDITS.md)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/cooking/fire_loop.m4a",
+   "bytes": 45256,
+   "source": "OpenGameArt CC0 packs (see ASSET_CREDITS.md)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/cooking/peel_1.m4a",
+   "bytes": 19500,
+   "source": "OpenGameArt CC0 packs (see ASSET_CREDITS.md)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/cooking/peel_2.m4a",
+   "bytes": 18239,
+   "source": "OpenGameArt CC0 packs (see ASSET_CREDITS.md)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/cooking/peel_3.m4a",
+   "bytes": 12860,
+   "source": "OpenGameArt CC0 packs (see ASSET_CREDITS.md)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/cooking/pot_clang.m4a",
+   "bytes": 6707,
+   "source": "OpenGameArt CC0 packs (see ASSET_CREDITS.md)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/cooking/splash.m4a",
+   "bytes": 9129,
+   "source": "OpenGameArt CC0 packs (see ASSET_CREDITS.md)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/music/caravan.m4a",
+   "bytes": 1143942,
+   "source": "yd (OpenGameArt)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/music/desert_mystic.m4a",
+   "bytes": 477327,
+   "source": "PolygonDan (OpenGameArt)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/sfx/failure/defeat.m4a",
+   "bytes": 11527,
+   "source": "OpenGameArt CC0 packs (see ASSET_CREDITS.md)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/sfx/failure/round_lose.m4a",
+   "bytes": 15531,
+   "source": "OpenGameArt CC0 packs (see ASSET_CREDITS.md)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/sfx/failure/wrong_choice.m4a",
+   "bytes": 10847,
+   "source": "OpenGameArt CC0 packs (see ASSET_CREDITS.md)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/sfx/footsteps/step_0.m4a",
+   "bytes": 7883,
+   "source": "OpenGameArt CC0 packs (see ASSET_CREDITS.md)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/sfx/footsteps/step_1.m4a",
+   "bytes": 8494,
+   "source": "OpenGameArt CC0 packs (see ASSET_CREDITS.md)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/sfx/footsteps/step_2.m4a",
+   "bytes": 8020,
+   "source": "OpenGameArt CC0 packs (see ASSET_CREDITS.md)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/sfx/footsteps/step_3.m4a",
+   "bytes": 8902,
+   "source": "OpenGameArt CC0 packs (see ASSET_CREDITS.md)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/sfx/interactions/chain_1.m4a",
+   "bytes": 7212,
+   "source": "OpenGameArt CC0 packs (see ASSET_CREDITS.md)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/sfx/interactions/chain_2.m4a",
+   "bytes": 7742,
+   "source": "OpenGameArt CC0 packs (see ASSET_CREDITS.md)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/sfx/interactions/chop.m4a",
+   "bytes": 7628,
+   "source": "OpenGameArt CC0 packs (see ASSET_CREDITS.md)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/sfx/interactions/creak.m4a",
+   "bytes": 13152,
+   "source": "OpenGameArt CC0 packs (see ASSET_CREDITS.md)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/sfx/interactions/door_close.m4a",
+   "bytes": 13347,
+   "source": "OpenGameArt CC0 packs (see ASSET_CREDITS.md)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/sfx/interactions/gong.m4a",
+   "bytes": 16430,
+   "source": "OpenGameArt CC0 packs (see ASSET_CREDITS.md)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/sfx/interactions/knife_draw.m4a",
+   "bytes": 9892,
+   "source": "OpenGameArt CC0 packs (see ASSET_CREDITS.md)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/sfx/interactions/knife_slice.m4a",
+   "bytes": 12135,
+   "source": "OpenGameArt CC0 packs (see ASSET_CREDITS.md)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/sfx/interactions/metal_click.m4a",
+   "bytes": 11840,
+   "source": "OpenGameArt CC0 packs (see ASSET_CREDITS.md)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/sfx/interactions/metal_hit.m4a",
+   "bytes": 5839,
+   "source": "OpenGameArt CC0 packs (see ASSET_CREDITS.md)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/sfx/interactions/metal_latch.m4a",
+   "bytes": 8377,
+   "source": "OpenGameArt CC0 packs (see ASSET_CREDITS.md)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/sfx/interactions/metal_slam.m4a",
+   "bytes": 8106,
+   "source": "OpenGameArt CC0 packs (see ASSET_CREDITS.md)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/sfx/interactions/metal_spring.m4a",
+   "bytes": 9368,
+   "source": "OpenGameArt CC0 packs (see ASSET_CREDITS.md)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/sfx/interactions/plop.m4a",
+   "bytes": 6295,
+   "source": "OpenGameArt CC0 packs (see ASSET_CREDITS.md)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/sfx/interactions/stone_fall.m4a",
+   "bytes": 11509,
+   "source": "OpenGameArt CC0 packs (see ASSET_CREDITS.md)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/sfx/interactions/switch.m4a",
+   "bytes": 5803,
+   "source": "OpenGameArt CC0 packs (see ASSET_CREDITS.md)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/sfx/interactions/wood_hammer.m4a",
+   "bytes": 6291,
+   "source": "OpenGameArt CC0 packs (see ASSET_CREDITS.md)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/sfx/interactions/wood_hit.m4a",
+   "bytes": 6002,
+   "source": "OpenGameArt CC0 packs (see ASSET_CREDITS.md)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/sfx/kenney/cloth1.m4a",
+   "bytes": 13094,
+   "source": "Kenney",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/sfx/kenney/cloth2.m4a",
+   "bytes": 9821,
+   "source": "Kenney",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/sfx/kenney/cloth3.m4a",
+   "bytes": 11044,
+   "source": "Kenney",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/sfx/kenney/creak1.m4a",
+   "bytes": 13152,
+   "source": "Kenney",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/sfx/kenney/footstep00.m4a",
+   "bytes": 7883,
+   "source": "Kenney",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/sfx/kenney/footstep02.m4a",
+   "bytes": 8020,
+   "source": "Kenney",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/sfx/kenney/footstep04.m4a",
+   "bytes": 10215,
+   "source": "Kenney",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/sfx/kenney/footstep06.m4a",
+   "bytes": 8794,
+   "source": "Kenney",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/sfx/kenney/jingle_bag.m4a",
+   "bytes": 7716,
+   "source": "Kenney",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/sfx/kenney/jingle_start.m4a",
+   "bytes": 11539,
+   "source": "Kenney",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/sfx/kenney/metalPot1.m4a",
+   "bytes": 23350,
+   "source": "Kenney",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/sfx/kenney/metalPot2.m4a",
+   "bytes": 17273,
+   "source": "Kenney",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/sfx/kenney/metalPot3.m4a",
+   "bytes": 16400,
+   "source": "Kenney",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/sfx/ui/back.m4a",
+   "bytes": 5066,
+   "source": "OpenGameArt CC0 packs (see ASSET_CREDITS.md)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/sfx/ui/click.m4a",
+   "bytes": 4464,
+   "source": "OpenGameArt CC0 packs (see ASSET_CREDITS.md)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/sfx/ui/confirm.m4a",
+   "bytes": 7202,
+   "source": "OpenGameArt CC0 packs (see ASSET_CREDITS.md)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/sfx/ui/error.m4a",
+   "bytes": 5166,
+   "source": "OpenGameArt CC0 packs (see ASSET_CREDITS.md)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/sfx/ui/hover.m4a",
+   "bytes": 4580,
+   "source": "OpenGameArt CC0 packs (see ASSET_CREDITS.md)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/sfx/ui/pause.m4a",
+   "bytes": 6930,
+   "source": "OpenGameArt CC0 packs (see ASSET_CREDITS.md)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/sfx/ui/resume.m4a",
+   "bytes": 6471,
+   "source": "OpenGameArt CC0 packs (see ASSET_CREDITS.md)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/sfx/ui/tick.m4a",
+   "bytes": 4191,
+   "source": "OpenGameArt CC0 packs (see ASSET_CREDITS.md)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/sfx/victory/escape_fanfare.m4a",
+   "bytes": 16542,
+   "source": "OpenGameArt CC0 packs (see ASSET_CREDITS.md)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/sfx/victory/room_success.m4a",
+   "bytes": 11711,
+   "source": "OpenGameArt CC0 packs (see ASSET_CREDITS.md)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/sfx/victory/round_win.m4a",
+   "bytes": 11015,
+   "source": "OpenGameArt CC0 packs (see ASSET_CREDITS.md)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/audio/voice/ar-JO/README.md",
+   "bytes": 1785,
+   "source": "Team Potato",
+   "license": "original (placeholder)"
+  },
+  {
+   "file": "assets/audio/voice/ar-JO/lines.json",
+   "bytes": 3,
+   "source": "Team Potato",
+   "license": "original (placeholder)"
+  },
+  {
+   "file": "assets/branding/loading_keyart.webp",
+   "bytes": 193394,
+   "source": "Team Potato",
+   "license": "original"
+  },
+  {
+   "file": "assets/branding/maqlouba_logo.png",
+   "bytes": 571906,
+   "source": "Team Potato",
+   "license": "original"
+  },
+  {
+   "file": "assets/characters/cauliflower/Maqlouba_Cauliflower_Game.glb",
+   "bytes": 592044,
+   "source": "Team Potato",
+   "license": "original"
+  },
+  {
+   "file": "assets/characters/eggplant/Eggplant_Game_ColorFixed.glb",
+   "bytes": 1149764,
+   "source": "Team Potato",
+   "license": "original"
+  },
+  {
+   "file": "assets/characters/potato/Maqlouba_Potato_Game.glb",
+   "bytes": 886896,
+   "source": "Team Potato",
+   "license": "original"
+  },
+  {
+   "file": "assets/fonts/BalooBhaijaan2-OFL.txt",
+   "bytes": 4384,
+   "source": "Google Fonts authors",
+   "license": "SIL OFL 1.1"
+  },
+  {
+   "file": "assets/fonts/BalooBhaijaan2.ttf",
+   "bytes": 285508,
+   "source": "Google Fonts authors",
+   "license": "SIL OFL 1.1"
+  },
+  {
+   "file": "assets/fonts/Cairo-OFL.txt",
+   "bytes": 4473,
+   "source": "Google Fonts authors",
+   "license": "SIL OFL 1.1"
+  },
+  {
+   "file": "assets/fonts/Cairo.ttf",
+   "bytes": 599548,
+   "source": "Google Fonts authors",
+   "license": "SIL OFL 1.1"
+  },
+  {
+   "file": "assets/fonts/Changa-OFL.txt",
+   "bytes": 4388,
+   "source": "Google Fonts authors",
+   "license": "SIL OFL 1.1"
+  },
+  {
+   "file": "assets/fonts/Changa.ttf",
+   "bytes": 132140,
+   "source": "Google Fonts authors",
+   "license": "SIL OFL 1.1"
+  },
+  {
+   "file": "assets/fonts/Tajawal-Black.ttf",
+   "bytes": 59028,
+   "source": "Google Fonts authors",
+   "license": "SIL OFL 1.1"
+  },
+  {
+   "file": "assets/fonts/Tajawal-Bold.ttf",
+   "bytes": 59988,
+   "source": "Google Fonts authors",
+   "license": "SIL OFL 1.1"
+  },
+  {
+   "file": "assets/fonts/Tajawal-OFL.txt",
+   "bytes": 4464,
+   "source": "Google Fonts authors",
+   "license": "SIL OFL 1.1"
+  },
+  {
+   "file": "assets/hdri/warm_restaurant_1k.hdr",
+   "bytes": 1662018,
+   "source": "Poly Haven",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/models/hazards/escape_bag.glb",
+   "bytes": 21124,
+   "source": "Quaternius (Poly Pizza)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/models/hazards/salt_shaker.glb",
+   "bytes": 18616,
+   "source": "MilkAndBanana Cooking Assets (Poly Pizza)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/models/hazards/wooden_spoon.glb",
+   "bytes": 6420,
+   "source": "MilkAndBanana Cooking Assets (Poly Pizza)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/models/kitchen/LICENSE.txt",
+   "bytes": 862,
+   "source": "KayKit Restaurant Bits (Kay Lousberg)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/models/kitchen/chair_A.bin",
+   "bytes": 16872,
+   "source": "KayKit Restaurant Bits (Kay Lousberg)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/models/kitchen/chair_A.gltf",
+   "bytes": 3037,
+   "source": "KayKit Restaurant Bits (Kay Lousberg)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/models/kitchen/crate_onions.bin",
+   "bytes": 60664,
+   "source": "KayKit Restaurant Bits (Kay Lousberg)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/models/kitchen/crate_onions.gltf",
+   "bytes": 3043,
+   "source": "KayKit Restaurant Bits (Kay Lousberg)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/models/kitchen/crate_potatoes.bin",
+   "bytes": 29960,
+   "source": "KayKit Restaurant Bits (Kay Lousberg)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/models/kitchen/crate_potatoes.gltf",
+   "bytes": 3040,
+   "source": "KayKit Restaurant Bits (Kay Lousberg)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/models/kitchen/crate_tomatoes.bin",
+   "bytes": 81904,
+   "source": "KayKit Restaurant Bits (Kay Lousberg)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/models/kitchen/crate_tomatoes.gltf",
+   "bytes": 3048,
+   "source": "KayKit Restaurant Bits (Kay Lousberg)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/models/kitchen/dishrack_plates.bin",
+   "bytes": 37920,
+   "source": "KayKit Restaurant Bits (Kay Lousberg)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/models/kitchen/dishrack_plates.gltf",
+   "bytes": 3052,
+   "source": "KayKit Restaurant Bits (Kay Lousberg)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/models/kitchen/fridge_A_decorated.bin",
+   "bytes": 88116,
+   "source": "KayKit Restaurant Bits (Kay Lousberg)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/models/kitchen/fridge_A_decorated.gltf",
+   "bytes": 7125,
+   "source": "KayKit Restaurant Bits (Kay Lousberg)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/models/kitchen/jar_A_large.bin",
+   "bytes": 6448,
+   "source": "KayKit Restaurant Bits (Kay Lousberg)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/models/kitchen/jar_A_large.gltf",
+   "bytes": 3027,
+   "source": "KayKit Restaurant Bits (Kay Lousberg)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/models/kitchen/jar_B_medium.bin",
+   "bytes": 7208,
+   "source": "KayKit Restaurant Bits (Kay Lousberg)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/models/kitchen/jar_B_medium.gltf",
+   "bytes": 3029,
+   "source": "KayKit Restaurant Bits (Kay Lousberg)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/models/kitchen/jar_C_small.bin",
+   "bytes": 6976,
+   "source": "KayKit Restaurant Bits (Kay Lousberg)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/models/kitchen/jar_C_small.gltf",
+   "bytes": 3056,
+   "source": "KayKit Restaurant Bits (Kay Lousberg)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/models/kitchen/jar_D_large.bin",
+   "bytes": 6448,
+   "source": "KayKit Restaurant Bits (Kay Lousberg)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/models/kitchen/jar_D_large.gltf",
+   "bytes": 3027,
+   "source": "KayKit Restaurant Bits (Kay Lousberg)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/models/kitchen/kitchencabinet.bin",
+   "bytes": 7400,
+   "source": "KayKit Restaurant Bits (Kay Lousberg)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/models/kitchen/kitchencabinet.gltf",
+   "bytes": 2965,
+   "source": "KayKit Restaurant Bits (Kay Lousberg)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/models/kitchen/kitchencounter_sink_backsplash.bin",
+   "bytes": 29908,
+   "source": "KayKit Restaurant Bits (Kay Lousberg)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/models/kitchen/kitchencounter_sink_backsplash.gltf",
+   "bytes": 3020,
+   "source": "KayKit Restaurant Bits (Kay Lousberg)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/models/kitchen/kitchencounter_straight_A_backsplash.bin",
+   "bytes": 9048,
+   "source": "KayKit Restaurant Bits (Kay Lousberg)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/models/kitchen/kitchencounter_straight_A_backsplash.gltf",
+   "bytes": 3028,
+   "source": "KayKit Restaurant Bits (Kay Lousberg)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/models/kitchen/kitchencounter_straight_A_decorated.bin",
+   "bytes": 63456,
+   "source": "KayKit Restaurant Bits (Kay Lousberg)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/models/kitchen/kitchencounter_straight_A_decorated.gltf",
+   "bytes": 3055,
+   "source": "KayKit Restaurant Bits (Kay Lousberg)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/models/kitchen/kitchentable_A_large_decorated.bin",
+   "bytes": 77800,
+   "source": "KayKit Restaurant Bits (Kay Lousberg)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/models/kitchen/kitchentable_A_large_decorated.gltf",
+   "bytes": 3037,
+   "source": "KayKit Restaurant Bits (Kay Lousberg)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/models/kitchen/plate.bin",
+   "bytes": 6144,
+   "source": "KayKit Restaurant Bits (Kay Lousberg)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/models/kitchen/plate.gltf",
+   "bytes": 3043,
+   "source": "KayKit Restaurant Bits (Kay Lousberg)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/models/kitchen/pot_large.bin",
+   "bytes": 16760,
+   "source": "KayKit Restaurant Bits (Kay Lousberg)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/models/kitchen/pot_large.gltf",
+   "bytes": 2985,
+   "source": "KayKit Restaurant Bits (Kay Lousberg)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/models/kitchen/restaurantbits_texture.png",
+   "bytes": 21070,
+   "source": "KayKit Restaurant Bits (Kay Lousberg)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/models/kitchen/shelf_papertowel_decorated.bin",
+   "bytes": 34816,
+   "source": "KayKit Restaurant Bits (Kay Lousberg)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/models/kitchen/shelf_papertowel_decorated.gltf",
+   "bytes": 3032,
+   "source": "KayKit Restaurant Bits (Kay Lousberg)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/models/props/ceramic_pot_large.glb",
+   "bytes": 14148,
+   "source": "MilkAndBanana Cooking Assets (Poly Pizza)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/models/props/dutch_oven.glb",
+   "bytes": 17000,
+   "source": "MilkAndBanana Cooking Assets (Poly Pizza)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/models/props/frying_pan.glb",
+   "bytes": 16384,
+   "source": "MilkAndBanana Cooking Assets (Poly Pizza)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/models/props/kettle.glb",
+   "bytes": 24584,
+   "source": "MilkAndBanana Cooking Assets (Poly Pizza)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/models/props/laddle.glb",
+   "bytes": 7920,
+   "source": "MilkAndBanana Cooking Assets (Poly Pizza)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/models/props/mixing_bowl.glb",
+   "bytes": 10016,
+   "source": "MilkAndBanana Cooking Assets (Poly Pizza)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/models/props/mortar_and_pestle.glb",
+   "bytes": 8680,
+   "source": "MilkAndBanana Cooking Assets (Poly Pizza)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/models/props/rolling_pin.glb",
+   "bytes": 9848,
+   "source": "MilkAndBanana Cooking Assets (Poly Pizza)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/models/props/serving_bowl.glb",
+   "bytes": 13616,
+   "source": "MilkAndBanana Cooking Assets (Poly Pizza)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/models/props/stock_pot.glb",
+   "bytes": 23444,
+   "source": "MilkAndBanana Cooking Assets (Poly Pizza)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/models/props/whisk.glb",
+   "bytes": 42412,
+   "source": "MilkAndBanana Cooking Assets (Poly Pizza)",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/particles/LICENSE.txt",
+   "bytes": 645,
+   "source": "Kenney",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/particles/particle_atlas.png",
+   "bytes": 52123,
+   "source": "Kenney",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/textures/pbr/fine_grained_wood_col_1k.jpg",
+   "bytes": 336305,
+   "source": "Poly Haven",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/textures/pbr/fine_grained_wood_nor_gl_1k.jpg",
+   "bytes": 193626,
+   "source": "Poly Haven",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/textures/pbr/fine_grained_wood_rough_1k.jpg",
+   "bytes": 215155,
+   "source": "Poly Haven",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/textures/pbr/floor_tiles_06_diff_1k.jpg",
+   "bytes": 356257,
+   "source": "Poly Haven",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/textures/pbr/floor_tiles_06_nor_gl_1k.jpg",
+   "bytes": 121299,
+   "source": "Poly Haven",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/textures/pbr/floor_tiles_06_rough_1k.jpg",
+   "bytes": 114013,
+   "source": "Poly Haven",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/textures/pbr/hessian_380_diff_1k.jpg",
+   "bytes": 944914,
+   "source": "Poly Haven",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/textures/pbr/hessian_380_nor_gl_1k.jpg",
+   "bytes": 1076074,
+   "source": "Poly Haven",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/textures/pbr/plastered_wall_diff_1k.jpg",
+   "bytes": 617080,
+   "source": "Poly Haven",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/textures/pbr/plastered_wall_nor_gl_1k.jpg",
+   "bytes": 1072153,
+   "source": "Poly Haven",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/textures/pbr/plastered_wall_rough_1k.jpg",
+   "bytes": 387134,
+   "source": "Poly Haven",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/textures/pbr/square_tiled_wall_diff_1k.jpg",
+   "bytes": 612989,
+   "source": "Poly Haven",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/textures/pbr/square_tiled_wall_nor_gl_1k.jpg",
+   "bytes": 945490,
+   "source": "Poly Haven",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/textures/pbr/square_tiled_wall_rough_1k.jpg",
+   "bytes": 447814,
+   "source": "Poly Haven",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/textures/pbr/steel_Metal012_color_1k.jpg",
+   "bytes": 412556,
+   "source": "ambientCG",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/textures/pbr/steel_Metal012_nor_gl_1k.jpg",
+   "bytes": 580484,
+   "source": "ambientCG",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/textures/pbr/steel_Metal012_rough_1k.jpg",
+   "bytes": 452778,
+   "source": "ambientCG",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/ui/icons/LICENSE-kenney-game-icons.txt",
+   "bytes": 481,
+   "source": "Kenney",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/ui/icons/audioOn.png",
+   "bytes": 1664,
+   "source": "Kenney",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/ui/icons/gear.png",
+   "bytes": 2180,
+   "source": "Kenney",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/ui/icons/home.png",
+   "bytes": 1363,
+   "source": "Kenney",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/ui/icons/information.png",
+   "bytes": 1516,
+   "source": "Kenney",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/ui/icons/multiplayer.png",
+   "bytes": 1792,
+   "source": "Kenney",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/ui/icons/singleplayer.png",
+   "bytes": 1703,
+   "source": "Kenney",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/ui/icons/star.png",
+   "bytes": 1701,
+   "source": "Kenney",
+   "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/ui/icons/trophy.png",
+   "bytes": 1346,
+   "source": "Kenney",
+   "license": "CC0 1.0"
+  }
+ ]
+}
