@@ -4,6 +4,8 @@ Total asset budget: **$0**. Every runtime file is bundled locally (nothing is ho
 Licences were read on each source page; "free" was never assumed to mean "unrestricted".
 
 ## Team Potato (original)
+Developers: **Yousef Odeh, Yara Abbadi, Shahed Alkaddoumi, Salma Deiranieh**.
+
 | Asset | Local file | Usage |
 |---|---|---|
 | Potato | `characters/potato/Maqlouba_Potato_Game.glb` | Playable. Named parts re-hung on pivots for procedural animation; ink outline; cooking tint. HD source kept in `dev-assets/` (not shipped). |

@@ -1,6 +1,6 @@
 # مقلوبة — MAQLOUBA
 
-**ONE BAG. ONE ESCAPE. ONLY ONE WINNER.** A 3D browser game by **Team Potato** for the **ONLY ONE** game jam.
+**ONE BAG. ONE ESCAPE. ONLY ONE WINNER.** A 3D browser game by **Team Potato** (Yousef Odeh, Yara Abbadi, Shahed Alkaddoumi, Salma Deiranieh) for the **ONLY ONE** game jam.
 
 Three vegetables wake up inside a giant pressure cooker in a Jordanian kitchen. A giant chef is making Maqlouba.
 Climb three floors, grab the only escape bag, and jump through the golden ring before you're cooked.

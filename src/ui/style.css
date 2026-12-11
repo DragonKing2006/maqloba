@@ -199,3 +199,8 @@ h2, .btn, .floor, .banner b, .result-title, .title-en, .tagline, .card b, .toast
 #s-loading .bar { margin-top: 4px; }
 #s-loading .hint { text-shadow: 0 2px 0 #000; }
 @keyframes keyart-in { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }
+
+/* credits: the developers */
+.credits .lead { font-size: 17px; text-align: center; }
+.credits h3 { margin: 4px 0 0; font-family: 'Changa', 'Cairo', sans-serif; letter-spacing: .14em; color: var(--gold); text-align: center; font-size: 15px; }
+.credits .team { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 18px; text-align: center; font-weight: 800; font-size: 18px; }
