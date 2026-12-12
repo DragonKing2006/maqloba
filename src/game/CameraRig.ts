@@ -26,7 +26,7 @@ export class CameraRig {
   private cine: { from: THREE.Vector3; at: THREE.Vector3 } | null = null;
   private look = new THREE.Vector3();
 
-  constructor(aspect: number) { this.cam = new THREE.PerspectiveCamera(FOV, aspect, 0.1, 400); }
+  constructor(aspect: number) { this.cam = new THREE.PerspectiveCamera(FOV, aspect, 0.1, 700); }
 
   shake(a: number) { if (this.shakeOn) this.trauma = Math.min(1, this.trauma + a); }
   cinematic(from: THREE.Vector3 | null, at?: THREE.Vector3) { this.cine = from && at ? { from: from.clone(), at: at.clone() } : null; }

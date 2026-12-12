@@ -29,7 +29,7 @@ export class Game {
   private renderer: THREE.WebGLRenderer;
   private composer: EffectComposer | null = null;
   private scene = new THREE.Scene();
-  private menuCam = new THREE.PerspectiveCamera(50, 1, 0.5, 600);
+  private menuCam = new THREE.PerspectiveCamera(50, 1, 0.5, 700);
   private settings = new SettingsManager();
   private input: Input;
   private audio = new AudioManager(this.settings.data);
@@ -68,7 +68,7 @@ export class Game {
 
     // scene, lights, environment reflections for the steel
     this.scene.background = new THREE.Color(0x24180f);
-    this.scene.fog = new THREE.Fog(0x24180f, 110, 260);
+    this.scene.fog = new THREE.Fog(0x24180f, 170, 460);   // far enough to keep the majlis behind the hatch clear
     const pm = new THREE.PMREMGenerator(this.renderer);
     this.scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;   // until the real HDRI arrives
     this.scene.environmentIntensity = 0.45;

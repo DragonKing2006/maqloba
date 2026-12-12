@@ -14,6 +14,7 @@ Developers: **Yousef Odeh, Yara Abbadi, Shahed Alkaddoumi, Salma Deiranieh**.
 | Golden Arabic مقلوبة logo | `branding/maqlouba_logo.png` (original: `references/maqlouba_logo_original.webp`) | Primary branding on the loading screen and main menu. Background cut out (edge flood-fill), resized to 1000 px. |
 | Key art (loading screen) | `branding/loading_keyart.webp` (original: `references/loading_keyart_original.webp`) | Full-bleed loading screen. Team-supplied; it appears to be AI-generated — check the jam's AI rules. It includes a framed portrait resembling a real person (the King of Jordan): per the original brief, confirm the team is happy to use that likeness. |
 | Chef voice (Jordanian Arabic) | `audio/voice/ar-JO/*.m4a` (all 30 lines, listed in `lines.json`) | Recorded by Team Potato. Every chef line plays the team's recording (levelled; subtitled). The browser voice is only a fallback if a file fails to load. |
+| Majlis room (behind the kitchen hatch) | `models/kitchen/majlis_room.glb` (source: `majlis_room.blend`, preview `references/majlis_room_preview.png`) | Team Potato's low-poly Blender scene. Exported to GLB with Blender 4 (lights/camera dropped, 331 objects merged into one: 22 materials, 5.5k triangles), scaled ×14 and lit by two warm in-game lights. |
 | Sketches / previews | `references/*.png` | Modelling references (not shipped). |
 | Map layout, three-floor cooker, game design | — | Team Potato. |
 

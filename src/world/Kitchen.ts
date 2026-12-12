@@ -56,6 +56,7 @@ export class Kitchen {
     this.exitLight.position.set(EXIT.x - 1, EXIT.y, EXIT.z);
     this.cooker.add(this.exitLight);
     void this.buildProps();
+    void this.buildMajlis();
   }
 
   // ------------------------------------------------------------ room
@@ -68,6 +69,32 @@ export class Kitchen {
     const plaster = pbr('plastered_wall', 8, 4, { tint: 0xf3e2c4, normal: 0.6 });
     const tiles = pbr('square_tiled_wall', 18, 2.5, { normal: 0.7, tint: 0xe9f1ef });
     const strip = new THREE.MeshStandardMaterial({ map: tileTexture(1), roughness: 0.45 });
+    // The back wall has a wide serving hatch above the counters looking into the family majlis.
+    const HATCH = { x0: -46, x1: 46, y0: 19.4, y1: 56 };
+    const rect = (g: THREE.Group, m: THREE.Material, w: number, vH: number, x0: number, x1: number, y0: number, y1: number, z: number) => {
+      const geo = new THREE.PlaneGeometry(x1 - x0, y1 - y0);
+      const pos = geo.attributes.position as THREE.BufferAttribute, uv = geo.attributes.uv as THREE.BufferAttribute;
+      for (let i = 0; i < pos.count; i++) { const x = pos.getX(i) + (x0 + x1) / 2, y = pos.getY(i) + (y0 + y1) / 2; uv.setXY(i, (x + w / 2) / w, (y - (vH < 0 ? 0 : 0)) / Math.abs(vH)); }
+      const m2 = new THREE.Mesh(geo, m); m2.position.set((x0 + x1) / 2, (y0 + y1) / 2, z); g.add(m2); return m2;
+    };
+    const backWall = (w: number) => {
+      const g = new THREE.Group(); g.position.set(0, KITCHEN_FLOOR, -D / 2);
+      const L = -w / 2, Rr = w / 2, h = HATCH;
+      for (const [x0, x1, y0, y1] of [[L, Rr, h.y1, H], [L, h.x0, 0, h.y1], [h.x1, Rr, 0, h.y1], [h.x0, h.x1, 0, h.y0]]) rect(g, plaster, w, H, x0, x1, y0, y1, 0);
+      for (const [x0, x1, y0, y1] of [[L, h.x0, 0, 26], [h.x1, Rr, 0, 26], [h.x0, h.x1, 0, h.y0]]) rect(g, tiles, w, 26, x0, x1, y0, y1, 0.05);
+      const t = (strip.map as THREE.Texture).clone(); t.needsUpdate = true; t.wrapS = THREE.RepeatWrapping; t.repeat.set(w / 5, 1);
+      const bandM = new THREE.MeshStandardMaterial({ map: t, roughness: 0.45 }), trimM = new THREE.MeshStandardMaterial({ color: 0x2f6f73 });
+      for (const [x0, x1] of [[L, h.x0], [h.x1, Rr]]) {
+        rect(g, bandM, w, 5, x0, x1, 20.9, 25.9, 0.08);
+        const tr = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, 1.2, 0.6), trimM); tr.position.set((x0 + x1) / 2, 26.4, 0.2); g.add(tr);
+      }
+      // carved wooden frame + sill around the hatch
+      const wood = new THREE.MeshStandardMaterial({ color: 0x6b3f22, roughness: 0.6 });
+      for (const [x, y, bw, bh, bd] of [[0, h.y1 + 1.2, h.x1 - h.x0 + 5, 2.4, 2], [h.x0 - 1.2, (h.y0 + h.y1) / 2, 2.4, h.y1 - h.y0 + 4, 2], [h.x1 + 1.2, (h.y0 + h.y1) / 2, 2.4, h.y1 - h.y0 + 4, 2], [0, h.y0 - 0.4, h.x1 - h.x0 + 6, 1.2, 5]] as const) {
+        const b = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, bd), wood); b.position.set(x, y, 0.6); b.castShadow = this.quality === 'high'; g.add(b);
+      }
+      this.root.add(g); return g;
+    };
     const wall = (w: number, x: number, z: number, ry: number) => {
       const g = new THREE.Group(); g.position.set(x, KITCHEN_FLOOR, z); g.rotation.y = ry;
       const up = new THREE.Mesh(new THREE.PlaneGeometry(w, H), plaster); up.position.y = H / 2; g.add(up);
@@ -78,26 +105,19 @@ export class Kitchen {
       const trim = new THREE.Mesh(new THREE.BoxGeometry(w, 1.2, 0.6), new THREE.MeshStandardMaterial({ color: 0x2f6f73 })); trim.position.set(0, 26.4, 0.2); g.add(trim);
       this.root.add(g); return g;
     };
-    const back = wall(W, 0, -D / 2, 0); wall(D, -W / 2, 0, Math.PI / 2); wall(D, W / 2, 0, -Math.PI / 2);
+    const back = backWall(W); wall(D, -W / 2, 0, Math.PI / 2); wall(D, W / 2, 0, -Math.PI / 2);
     const ceil = new THREE.Mesh(new THREE.PlaneGeometry(W, D), pbr('plastered_wall', 10, 8, { tint: 0x5a4738 }));
     ceil.rotation.x = Math.PI / 2; ceil.position.y = KITCHEN_FLOOR + H; this.root.add(ceil);
 
-    // Window with warm evening light (Amman rooftops are just a gradient here).
-    const win = new THREE.Mesh(new THREE.PlaneGeometry(36, 22), new THREE.MeshBasicMaterial({ color: 0xd98a4a }));
-    win.position.set(48, 46, 0.1); back.add(win);
-    const frame = new THREE.Mesh(new THREE.BoxGeometry(38, 24, 0.5), new THREE.MeshStandardMaterial({ color: 0x5b3a22 }));
-    frame.position.set(48, 46, -0.2); back.add(frame);
-    for (const x of [-6, 6]) { const bar = new THREE.Mesh(new THREE.BoxGeometry(0.8, 22, 0.8), frame.material); bar.position.set(48 + x, 46, 0.3); back.add(bar); }
-
     // Jordanian flag and original Arabic signs.
     this.flag = new THREE.Mesh(new THREE.PlaneGeometry(30, 15, 24, 8), new THREE.MeshStandardMaterial({ map: flagTexture(), side: THREE.DoubleSide, roughness: 0.9 }));
-    this.flag.position.set(-44, 50, 0.6); back.add(this.flag);
+    this.flag.position.set(-66, 50, 0.6); back.add(this.flag);
     const sign = (ar: string, en: string, x: number, y: number, s: number, bg?: string, fg?: string) => {
       const m = new THREE.Mesh(new THREE.PlaneGeometry(16 * s, 8 * s), new THREE.MeshStandardMaterial({ map: signTexture(ar, en, bg, fg), roughness: 0.7 }));
       m.position.set(x, y, 0.5); back.add(m); return m;
     };
     sign('مطبخ أبو البطاطا', "ABU AL-BATATA'S KITCHEN", 0, 62, 2.2);
-    sign('مقلوبة اليوم', "TODAY: MAQLOUBA", -10, 38, 1.2, '#8e1b24', '#f1e9da');
+    sign('مقلوبة اليوم', "TODAY: MAQLOUBA", 66, 32, 1.2, '#8e1b24', '#f1e9da');
     const nb = sign('ممنوع الهروب', 'NO ESCAPING', W / 2 - 25, 40, 1.2, '#f1e9da', '#8e1b24');
     nb.parent!.remove(nb); nb.position.set(-W / 2 + 0.5, 40, -20); nb.rotation.y = Math.PI / 2; this.root.add(nb);
 
@@ -111,6 +131,20 @@ export class Kitchen {
       bunt.setMatrixAt(i, m4); bunt.setColorAt(i, cols[i % 4]);
     }
     this.root.add(bunt);
+  }
+
+  // The family majlis seen through the hatch (Team Potato's own Blender model, majlis_room.blend).
+  private async buildMajlis() {
+    const m = await model('./assets/models/kitchen/majlis_room.glb'); if (!m) return;
+    const S = 14;                                   // its walls (4.2 m) fill the hatch
+    m.scale.setScalar(S);
+    const b = new THREE.Box3().setFromObject(m);
+    m.position.set(-(b.min.x + b.max.x) / 2, KITCHEN_FLOOR - b.min.y, -65 - b.max.z - 0.5);   // open front faces the kitchen
+    m.traverse((o) => { if ((o as THREE.Mesh).isMesh) { o.receiveShadow = false; o.castShadow = false; } });
+    this.root.add(m);
+    // warm lamp light inside the room (its own Blender lights are not exported)
+    const lamp = new THREE.PointLight(0xffb070, 90, 260, 1.0); lamp.position.set(0, KITCHEN_FLOOR + 48, -65 - (b.max.z - b.min.z) * 0.45); this.root.add(lamp);
+    const sun = new THREE.PointLight(0xffc890, 50, 160, 1.0); sun.position.set(55, KITCHEN_FLOOR + 30, -120); this.root.add(sun);
   }
 
   // ------------------------------------------------------------ stove
