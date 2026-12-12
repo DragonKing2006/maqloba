@@ -41,6 +41,8 @@ export class Match {
   private ended = false; private endT = 0;
   private flipT = -1;   // ≥0 while the maqlouba flip finale plays
   private lastF1 = '';
+  private caughtThisWatch = false;
+  private floorSeen = new Map<string, number>();   // each vegetable's floor, to notice climbs
   private wasDanger = false;
   private idleT = new Map<string, number>();
   onEnd: (winner: string | null, mine: boolean) => void = () => {};
@@ -205,10 +207,15 @@ export class Match {
       case 'f1':
         if (!v.pl.some((p) => p.st === 'in' && floorOf(p.y) === 0)) break;
         if (e.ph === 'warn') A.play('freezeWarn');
-        if (e.ph === 'watch') { V.say('freeze', { cooldown: 0 }); A.play('chefBreath'); }
-        if (e.ph === 'safe') { A.play('safeGo'); if (Math.random() < 0.5) V.say('safe', { cooldown: 8 }); }
+        if (e.ph === 'watch') { V.say('freeze', { cooldown: 0 }); A.play('chefBreath'); this.caughtThisWatch = false; }
+        if (e.ph === 'safe') {
+          A.play('safeGo');
+          if (!this.caughtThisWatch && Math.random() < 0.5) V.say('search', { cooldown: 12 });   // he looked and found nobody
+          else if (Math.random() < 0.5) V.say('safe', { cooldown: 8 });
+        }
         break;
       case 'detect':
+        this.caughtThisWatch = true;
         A.play('detect'); A.play('squeakScared', { pos }); V.say('detect', { force: true }); this.setMood('laugh', 2);
         if (mine) { this.rig.shake(0.5); U.toast('CAUGHT! BACK TO THE START', 2); U.flash(); }
         break;
@@ -276,6 +283,14 @@ export class Match {
     const holder = v.pl.find((p) => p.id === v.bag.h);
     U.bag(holder?.veg ?? null, v.bag.h === this.src.me);
     U.players(v.pl.map((p) => ({ veg: p.veg, floor: floorOf(p.y), out: p.st !== 'in', me: p.id === this.src.me, bag: p.id === v.bag.h })));
+    // The chef notices vegetables getting away: anyone climbing up a floor, and above all the bag reaching floor 3.
+    for (const p of v.pl) {
+      const pf = floorOf(p.y), was = this.floorSeen.get(p.id);
+      this.floorSeen.set(p.id, pf);
+      if (was === undefined || pf <= was || p.st !== 'in') continue;
+      if (pf === 2 && p.id === v.bag.h) this.c.voice.say('bagRun', { force: true });
+      else this.c.voice.say('climb', { cooldown: 10 });
+    }
     const stunned = now < me.su;
     U.me(me.veg, me.st !== 'in' ? me.st.toUpperCase() : stunned ? 'STUNNED!' : v.bag.h === me.id ? 'CARRYING THE BAG' : `FLOOR ${f + 1}`);
 

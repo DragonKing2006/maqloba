@@ -18,6 +18,9 @@ export const LINES = {
   steal: [['رجّع الكيس!', 'Give the bag back!'], ['يا حرامي البطاطا!', 'You potato thief!']],
   spoon: [['وين رايح يا زلمة؟', 'Where are you going, man?'], ['هسا بفرجيك!', "Now I'll show you!"], ['تعال هون!', 'Come here!']],
   fall: [['ارجع من الأول!', 'Back to the start!'], ['مفكر حالك شاطر؟', 'Think you’re clever?'], ['مفكر حالك رح تهرب؟', 'Think you’ll escape?']],
+  climb: [['وين رايح؟', 'Where are you going?']],              // someone climbs up a floor
+  bagRun: [['رجّع الكيس!', 'Give the bag back!']],              // the bag carrier reaches the exit floor
+  search: [['وينك؟', 'Where are you?']],                       // the chef turned round and caught nobody
   heat: [['استوينا ولا لسه؟', 'Are we cooked yet?'], ['قربت تجهز الطبخة!', 'The dish is almost ready!']],
   escape_potato: [['ولك هربت البطاطا!', 'The potato escaped!']],
   escape_eggplant: [['ولك راح الباذنجان!', 'The eggplant got away!']],
