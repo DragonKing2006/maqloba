@@ -270,7 +270,7 @@ export function makePotato(): Veggie {
 // procedurally. Visual scale differs per model; gameplay size never does.
 interface ModelSpec { url: string; scale: number; ink: number; lid?: { y: number; z: number; r: number; color: number } }
 const MODELS: Record<Veg, ModelSpec> = {
-  potato: { url: './assets/characters/potato/Maqlouba_Potato_Game.glb', scale: 0.62, ink: 0.022 },
+  potato: { url: './assets/characters/potato/Potato_Team_Rigged.glb', scale: 0.58, ink: 0.022 },   // potato.blend, bone-rigged
   // eggplant.blend / cauliflower.blend: toon colours baked in by the export, sized to the old models' screen height
   eggplant: { url: './assets/characters/eggplant/Eggplant_Team_Toon.glb', scale: 0.58, ink: 0.014 },
   cauliflower: { url: './assets/characters/cauliflower/Cauliflower_Team_Toon.glb', scale: 0.68, ink: 0.005 },   // modelled face: keep the ink thin
@@ -285,6 +285,13 @@ export async function fromModel(veg: Veg): Promise<Veggie | null> {
   src.updateMatrixWorld(true);
   const parts: THREE.Mesh[] = [];
   src.traverse((o) => { if ((o as THREE.Mesh).isMesh) parts.push(o as THREE.Mesh); });
+  // Rigged models (the potato) hang their parts off bones: lift each part into the model's own space, keeping
+  // where it is, and map Blender's .L/.R names (the loader strips the dot: PotatoArmL) to Left_/Right_.
+  for (const m of parts) {
+    if (m.parent !== src) src.attach(m);
+    const lr = /(Arm|Hand|Leg|Knee|Foot)([LR])$/.exec(m.name);
+    if (lr && !/^(Left|Right)_/.test(m.name)) m.name = (lr[2] === 'L' ? 'Left_' : 'Right_') + lr[1];
+  }
   // own material copies per instance: cooking tints must never leak into other copies of this model
   for (const m of parts) {
     m.material = Array.isArray(m.material) ? m.material.map((x) => x.clone()) : m.material.clone();
@@ -315,8 +322,8 @@ export async function fromModel(veg: Veg): Promise<Veggie | null> {
     m.castShadow = true;
     const small = box(m).getSize(new THREE.Vector3()).length() < 0.25;
     if (/Body/.test(m.name)) outline(m, spec.ink);
-    else if (!small && !/Eye|Pupil|Lid|Crease|Mouth|Lip|Mark|Spot|Vein|Brow/.test(m.name)) outline(m, 0.008);
-    if (/Eye|Pupil|Clip|Mouth|Lip|Mark|Brow/.test(m.name)) m.userData.noCook = true;
+    else if (!small && !/Eye|Pupil|Lid|Crease|Mouth|Lip|Mark|Spot|Vein|Brow|Ink/.test(m.name)) outline(m, 0.008);
+    if (/Eye|Pupil|Clip|Mouth|Lip|Mark|Brow|Ink/.test(m.name)) m.userData.noCook = true;
   }
   const all = new THREE.Box3().setFromObject(holder);
   v.height = all.max.y;

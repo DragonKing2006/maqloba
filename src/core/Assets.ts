@@ -24,7 +24,7 @@ const PROPS = ['stock_pot', 'dutch_oven', 'kettle', 'mortar_and_pestle', 'rollin
 export const PRELOAD = [
   ...KIT.map((f) => `./assets/models/kitchen/${f}.gltf`), ...PROPS.map((f) => `./assets/models/props/${f}.glb`),
   './assets/models/kitchen/majlis_room.glb', './assets/models/props/rice.glb', './assets/models/props/salt.glb', './assets/models/props/maqluba.glb', './assets/models/hazards/escape_bag.glb', './assets/models/hazards/wooden_spoon.glb', './assets/models/hazards/salt_shaker.glb', './assets/models/hazards/salt_chunks.glb',
-  './assets/characters/eggplant/Eggplant_Team_Toon.glb', './assets/characters/potato/Maqlouba_Potato_Game.glb',
+  './assets/characters/eggplant/Eggplant_Team_Toon.glb', './assets/characters/potato/Potato_Team_Rigged.glb',
   './assets/characters/cauliflower/Cauliflower_Team_Toon.glb',
 ];
 

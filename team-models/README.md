@@ -6,7 +6,7 @@ build scripts, full-detail versions and previews. The lighter game-ready exports
 
 | Model | Where it is in the game | Game file | Sources here |
 |---|---|---|---|
-| **Potato** | Playable character | `public/assets/characters/potato/Maqlouba_Potato_Game.glb` | [`characters/potato/`](characters/potato/) (HD model + preview) |
+| **Potato** | Playable character | `public/assets/characters/potato/Potato_Team_Rigged.glb` | [`characters/potato/`](characters/potato/) (`potato.blend`, rigged; the earlier version is in `previous/`) |
 | **Eggplant** | Playable character | `public/assets/characters/eggplant/Eggplant_Team_Toon.glb` | [`characters/eggplant/`](characters/eggplant/) (`eggplant.blend`; the earlier version is in `previous/`) |
 | **Cauliflower** | Playable character | `public/assets/characters/cauliflower/Cauliflower_Team_Toon.glb` | [`characters/cauliflower/`](characters/cauliflower/) (`cauliflower.blend`; the earlier version is in `previous/`) |
 | **Tatreez burlap bag** | The one escape bag (floor 2, then carried on your back) | `public/assets/models/hazards/escape_bag.glb` | [`burlap_bag/`](burlap_bag/) |
@@ -21,7 +21,7 @@ build scripts, full-detail versions and previews. The lighter game-ready exports
 
 | | | |
 |---|---|---|
-| ![Potato](characters/potato/Maqlouba_Potato_Preview.png) | ![Eggplant](characters/eggplant/Eggplant_3D_Preview.png) | ![Cauliflower](characters/cauliflower/Maqlouba_Cauliflower_Preview.png) |
+| ![Potato](characters/potato/turnaround.png) | ![Eggplant](characters/eggplant/Eggplant_3D_Preview.png) | ![Cauliflower](characters/cauliflower/Maqlouba_Cauliflower_Preview.png) |
 | ![Burlap bag](burlap_bag/preview.png) | ![Rice](rice/preview.png) | ![Salt](salt/preview.png) |
 | ![Salt chunks](salt/chunks_preview.png) | ![Majlis room](majlis_room/preview.png) | ![Maqluba](maqluba/game_preview.png) |
 | ![Low-poly cauliflower](cauliflower-lowpoly-rig/preview.png) | | |
