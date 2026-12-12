@@ -491,9 +491,9 @@
   },
   {
    "file": "assets/models/hazards/escape_bag.glb",
-   "bytes": 21124,
-   "source": "Quaternius (Poly Pizza)",
-   "license": "CC0 1.0"
+   "bytes": 1493564,
+   "source": "Team Potato (burlap_bag.blend)",
+   "license": "Team Potato original (jam entry)"
   },
   {
    "file": "assets/models/hazards/salt_shaker.glb",
@@ -968,6 +968,18 @@
    "bytes": 1346,
    "source": "Kenney",
    "license": "CC0 1.0"
+  },
+  {
+   "file": "assets/models/props/rice.glb",
+   "bytes": 87560,
+   "source": "Team Potato (rice.blend)",
+   "license": "Team Potato original (jam entry)"
+  },
+  {
+   "file": "assets/models/props/salt.glb",
+   "bytes": 87928,
+   "source": "Team Potato (salt.blend)",
+   "license": "Team Potato original (jam entry)"
   }
  ]
 }

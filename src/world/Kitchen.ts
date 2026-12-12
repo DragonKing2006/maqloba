@@ -57,6 +57,8 @@ export class Kitchen {
     this.cooker.add(this.exitLight);
     void this.buildProps();
     void this.buildMajlis();
+    void this.buildRice();
+    void this.buildSalt();
   }
 
   // ------------------------------------------------------------ room
@@ -134,6 +136,79 @@ export class Kitchen {
   }
 
   // The family majlis seen through the hatch (Team Potato's own Blender model, majlis_room.blend).
+  private f1Props: THREE.Object3D[] = [];
+
+  // Team Potato's heaps: golden rice on floor 1 (rice.blend), salt on floor 2 (salt.blend). Each heap is
+  // rebuilt from the team's single grain/crystal scattered over their mound core, so a whole floor's
+  // grains are one instanced draw call instead of ~300k triangles per mound. Loose pinches lie about too.
+  private async buildRice() {
+    if (!(await this.buildHeap('rice', 'RiceGrain', 'RiceMoundCore', 0, OBSTACLES[0].map((o) => ({ ...o, r: o.r * 1.1 })),
+      { MR: 0.75, GS: 2.4, per: 700, tilt: 0.6, flatLoose: true }))) return;
+    this.f1Props.forEach((p) => this.cooker.remove(p));
+  }
+  private async buildSalt() {   // spilled round the base of each spice jar (inside the jar, so it never blocks the lane)
+    await this.buildHeap('salt', 'SaltCrystal', 'SaltMoundCore', 1, OBSTACLES[1].map((o) => ({ ...o, r: o.r * 1.7 })),
+      { MR: 0.7, GS: 3.2, per: 1100, tilt: 3, flatLoose: false, squash: 0.6 });
+  }
+
+  private async buildHeap(file: string, grainName: string, coreName: string, floor: number, spots: { x: number; z: number; r: number }[],
+    o: { MR: number; GS: number; per: number; tilt: number; flatLoose: boolean; squash?: number }) {
+    const m = await model(`./assets/models/props/${file}.glb`); if (!m) return false;
+    const grain = m.getObjectByName(grainName) as THREE.Mesh, core = m.getObjectByName(coreName) as THREE.Mesh;
+    if (!grain || !core) return false;
+    const geo = grain.geometry.clone(); geo.center();
+    const gm = grain.material as THREE.MeshStandardMaterial, cm = core.material as THREE.MeshStandardMaterial;
+    const grainMat = new THREE.MeshStandardMaterial({ color: gm.color, roughness: Math.max(0.35, gm.roughness), flatShading: file === 'salt' });
+    const coreMat = new THREE.MeshStandardMaterial({ color: cm.color, roughness: 0.6 });
+    // Grains sit on the core's own surface: random points on its triangles, area-weighted, facing out.
+    const pos = core.geometry.attributes.position, idx = core.geometry.index!;
+    const tri = (t: number, i: number) => new THREE.Vector3().fromBufferAttribute(pos, idx.getX(t * 3 + i));
+    const nT = idx.count / 3, area = new Float32Array(nT);
+    let maxA = 0;
+    for (let t = 0; t < nT; t++) { area[t] = new THREE.Triangle(tri(t, 0), tri(t, 1), tri(t, 2)).getArea(); maxA = Math.max(maxA, area[t]); }
+    const CLUSTERS = 30, PER_CLUSTER = 8, sq = o.squash ?? 1;
+    const inst = new THREE.InstancedMesh(geo, grainMat, spots.length * o.per + CLUSTERS * PER_CLUSTER);
+    inst.receiveShadow = true;
+    let n = 0;
+    const M = new THREE.Matrix4(), q = new THREE.Quaternion(), x = new THREE.Vector3(), z = new THREE.Vector3(), sc = new THREE.Vector3();
+    const put = (p: THREE.Vector3, up: THREE.Vector3, size: number) => {   // long axis along a random tangent, lying on `up`
+      const a = Math.random() * Math.PI * 2;
+      x.set(Math.cos(a), 0, Math.sin(a)).addScaledVector(up, -x.dot(up)).normalize();
+      z.crossVectors(x, up);
+      q.setFromRotationMatrix(M.makeBasis(x, up, z));
+      inst.setMatrixAt(n++, M.compose(p.addScaledVector(up, 0.008 * size), q, sc.setScalar(size)));
+    };
+    const y0 = FLOOR_Y[floor], flat = new THREE.Vector3(0, 1, 0);
+    for (const s of spots) {
+      const k = s.r / o.MR;
+      const c = new THREE.Mesh(core.geometry, coreMat);
+      c.position.set(s.x, y0, s.z); c.scale.set(k, k * sq, k); c.castShadow = c.receiveShadow = true; this.cooker.add(c);
+      for (let i = 0; i < o.per; i++) {
+        let t = 0;
+        do t = Math.floor(Math.random() * nT); while (Math.random() * maxA > area[t]);
+        const A = tri(t, 0), B = tri(t, 1), C = tri(t, 2);
+        let u = Math.random(), v = Math.random(); if (u + v > 1) { u = 1 - u; v = 1 - v; }
+        const p = A.clone().addScaledVector(B.clone().sub(A), u).addScaledVector(C.clone().sub(A), v);
+        p.set(p.x * k, p.y * k * sq, p.z * k);
+        const up = new THREE.Triangle(A, B, C).getNormal(new THREE.Vector3());
+        if (up.y < 0) up.negate();
+        up.y /= sq; up.x += (Math.random() - 0.5) * o.tilt; up.z += (Math.random() - 0.5) * o.tilt; up.normalize();
+        put(p.add(new THREE.Vector3(s.x, y0, s.z)), up, o.GS * k * (0.8 + Math.random() * 0.35));
+      }
+    }
+    for (let c = 0; c < CLUSTERS; c++) {   // little pinches across the floor
+      const a = Math.random() * Math.PI * 2, r = 1.5 + Math.random() * (R - 2.5);
+      if (HOLES[floor].some((h) => Math.hypot(Math.cos(a) * r - h.x, Math.sin(a) * r - h.z) < h.r + 0.8)) { n += PER_CLUSTER; continue; }
+      for (let i = 0; i < PER_CLUSTER; i++) {
+        const b = Math.random() * Math.PI * 2, d = Math.sqrt(Math.random()) * 0.5;
+        const up = o.flatLoose ? flat : new THREE.Vector3(Math.random() - 0.5, 1, Math.random() - 0.5).normalize();
+        put(new THREE.Vector3(Math.cos(a) * r + Math.cos(b) * d, y0, Math.sin(a) * r + Math.sin(b) * d), up, o.GS * (0.9 + Math.random() * 0.3));
+      }
+    }
+    this.cooker.add(inst);
+    return true;
+  }
+
   private async buildMajlis() {
     const m = await model('./assets/models/kitchen/majlis_room.glb'); if (!m) return;
     const S = 14;                                   // its walls (4.2 m) fill the hatch
@@ -258,9 +333,10 @@ export class Kitchen {
     const nut = new THREE.MeshStandardMaterial({ color: 0xc9a06a, roughness: 0.7 });
     const jar = new THREE.MeshStandardMaterial({ color: 0xb5542f, roughness: 0.4 });
     const lid = new THREE.MeshStandardMaterial({ color: 0xd9a441, metalness: 0.6, roughness: 0.3 });
-    OBSTACLES[0].forEach((o, i) => {
+    OBSTACLES[0].forEach((o, i) => {   // stand-ins until the team's rice (buildRice) has loaded
       const m = new THREE.Mesh(new THREE.CapsuleGeometry(o.r * 0.75, o.r * 1.4, 6, 14), i % 2 ? nut : rice);
       m.position.set(o.x, o.r * 0.7, o.z); m.rotation.set(Math.PI / 2, 0, i * 1.3); m.castShadow = true; this.cooker.add(m);
+      this.f1Props.push(m);
     });
     OBSTACLES[1].forEach((o) => {
       const g = new THREE.Group(); g.position.set(o.x, FLOOR_Y[1], o.z);

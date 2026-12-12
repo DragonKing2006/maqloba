@@ -22,7 +22,16 @@ export class SaltField {
   private ringMat = new THREE.MeshBasicMaterial({ map: warnTexture(), transparent: true, depthWrite: false });
   private fillMat = new THREE.MeshBasicMaterial({ color: 0xe63946, transparent: true, opacity: 0.35, depthWrite: false });
   private shadowMat = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.4, depthWrite: false });
-  private crystalGeo = new THREE.OctahedronGeometry(0.62, 1);
+  private crystalGeo: THREE.BufferGeometry = new THREE.OctahedronGeometry(0.62, 1);
+  private crystals: THREE.Mesh[] = [];
+  readonly loading = this.useTeamCrystal();
+  // Team Potato's salt crystal (salt.blend) replaces the stand-in octahedron once it has loaded.
+  private async useTeamCrystal() {
+    const m = await model('./assets/models/props/salt.glb'); const c = m?.getObjectByName('SaltCrystal') as THREE.Mesh | undefined;
+    if (!c) return;
+    const g = c.geometry.clone(); g.center(); g.computeBoundingSphere(); const k = 0.75 / g.boundingSphere!.radius; g.scale(k, k, k);
+    this.crystalGeo = g; this.crystals.forEach((x) => (x.geometry = g));
+  }
   private crystalMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.15, metalness: 0.05, emissive: 0x9fb6c8, emissiveIntensity: 0.25, flatShading: true });
 
   update(v: View, now: number) {
@@ -60,7 +69,7 @@ export class SaltField {
     const ring = new THREE.Mesh(new THREE.CircleGeometry(R, 40), this.ringMat); ring.rotation.x = -Math.PI / 2; ring.position.set(x, y + 0.01, z);
     const fill = new THREE.Mesh(new THREE.CircleGeometry(R * 0.85, 40), this.fillMat); fill.rotation.x = -Math.PI / 2; fill.position.set(x, y, z);
     const shadow = new THREE.Mesh(new THREE.CircleGeometry(0.9, 24), this.shadowMat.clone()); shadow.rotation.x = -Math.PI / 2; shadow.position.set(x, y + 0.02, z);
-    const crystal = new THREE.Mesh(this.crystalGeo, this.crystalMat); crystal.castShadow = true; crystal.scale.set(1, 1.25, 1); crystal.visible = false;
+    const crystal = new THREE.Mesh(this.crystalGeo, this.crystalMat); this.crystals.push(crystal); crystal.castShadow = true; crystal.scale.set(1, 1.25, 1); crystal.visible = false;
     g.add(ring, fill, shadow, crystal);
     this.root.add(g);
     const o = { g, ring, fill, shadow, crystal, landed: false };
