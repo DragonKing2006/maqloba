@@ -49,6 +49,12 @@ ladder climb reaches floor 2 · moving while watched is detected / standing stil
 
 Bugs fixed in this pass: Mixamo bone names lost their `:` in three.js (chef fell back silently); chef spine rotations accumulated every frame (folded in half); outline helper recursed into its own outline meshes (stack overflow on the bag/spoon); outline width ignored scales stored inside model nodes (spiky gold bag).
 
+## Chef voice recordings
+| Check | Result |
+|---|---|
+| All 30 chef voice recordings load and decode in the browser; every chef moment plays a recording (browser voice used 0 times) | PASS |
+| Listening to the mix with the music | NOT TESTED (no one listened in this session) |
+
 ## Fixed during testing
 Camera stuck against the wall at spawn · yaw fallback bug (`atan2 = 0` treated as missing) · walking back into a ladder hole after climbing (guard rails added) · HUD portrait clash (`.me` class) · floor-shade overlay covering the whole screen when a point was behind the camera · salt crystals spawning at camera height · salt aimed at every player every volley (rebalanced: one aimed crystal per volley) · cauliflower model rendered dark (glTF default metallic material → matte) and its face hidden by a too-thick outline.
 
