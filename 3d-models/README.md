@@ -15,8 +15,5 @@ Every 3D model the game uses, ready to download and open in Blender, Windows 3D 
 | [`cookware/`](cookware/) | Wooden spoon, salt shaker, pots, kettle, bowls, pan, ladle, whisk… | MilkAndBanana ([Poly Pizza](https://poly.pizza/bundle/Cooking-Assets-FKGoA2lmGL)) | CC0 1.0 |
 | [`kitchen/`](kitchen/) | Counters, cabinet, fridge, jars, crates, table, chair (`.gltf` + `.bin` + one shared texture) | Kay Lousberg, [KayKit Restaurant Bits](https://github.com/KayKit-Game-Assets/KayKit-Restaurant-Bits-1.0) | CC0 1.0 (see `kitchen/LICENSE.txt`) |
 
-Version 1.0's chef isn't a model file: he is built in code ([`src/characters/Chef.ts`](../src/characters/Chef.ts)). In version 1.1
-he only stands in while the chef model above loads.
-
 These are copies of the files the game loads from `public/assets/`. The Blender sources, build scripts and
 previews of the team's models are in [`team-models/`](../team-models/).

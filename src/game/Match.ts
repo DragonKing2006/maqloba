@@ -7,7 +7,7 @@ import type { PlayerView, View } from '../shared/protocol';
 import type { Source } from './sources';
 import { CameraRig } from './CameraRig';
 import { makeVeggie, type Veggie } from '../characters/Veggie';
-import type { ChefLike, ChefMood } from '../characters/Chef';
+import type { ChefLike, ChefMood } from '../characters/ChefModel';
 import type { Kitchen } from '../world/Kitchen';
 import { BagView, SaltField, Spoon } from '../world/Hazards';
 import { FX, type Particles, type Emitter } from '../systems/Particles';

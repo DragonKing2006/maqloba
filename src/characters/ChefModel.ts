@@ -4,14 +4,31 @@ import { loadModel } from '../core/Assets';
 import { glowTexture } from '../world/textures';
 import { damp } from '../utils/tween';
 import { KITCHEN_FLOOR } from '../world/Kitchen';
-import { Chef, type ChefCtx, type ChefLike } from './Chef';
+
+export type ChefMood = 'idle' | 'laugh' | 'angry' | 'win' | 'lose';
+export interface ChefCtx {
+  f1: 'safe' | 'warn' | 'watch' | 'idle';   // idle = nobody on floor 1
+  salt: boolean;                             // a salt volley is on its way
+  saltAt: THREE.Vector3 | null;
+  spoon: 'rest' | 'windup' | 'sweep';
+  spoonTop: THREE.Vector3;                   // where the stirring pole's top is
+  look: THREE.Vector3 | null;                // a vegetable worth staring at
+  mood: ChefMood;
+}
+// What the match and the game need from the chef.
+export interface ChefLike {
+  readonly root: THREE.Object3D; readonly headWorld: THREE.Vector3;
+  readonly earL: THREE.Object3D; readonly earR: THREE.Object3D; readonly shakerTip: THREE.Object3D;
+  readonly handWorld: THREE.Vector3 | null;
+  update(dt: number, c: ChefCtx): void;
+}
 
 // Version 1.1 chef: "Fatty Chef" by Chenchanchong (Sketchfab, CC-BY 4.0) with a moustache by Borgen (Sketchfab,
 // CC-BY), combined by Team Potato. The model only has a T-pose, so every frame the game poses its bones itself:
 // lean over the pot, turn the head to watch floor 1, glow the eyes red, point the arms at the rim or the salt,
-// open the jaw to laugh. Until the file has loaded (or if it fails) the built-in chef stands in.
+// open the jaw to laugh. He is the only chef: nothing stands in while the file loads (the game waits for it).
 export const CHEF_MODEL_URL = './assets/characters/chef/fatty_chef_mustache.glb';
-const HEIGHT = 70;          // world units, shoes to hat top (same as the built-in chef)
+const HEIGHT = 70;          // world units, shoes to hat top
 const MODEL_HEIGHT = 1.8;   // the model's own height in metres, feet at y = 0
 
 type Bones = Record<'hip' | 'spine1' | 'spine2' | 'neck' | 'head' | 'jaw' | 'lArm' | 'lFore' | 'lHand' | 'rArm' | 'rFore' | 'rHand' | 'lEye' | 'rEye', THREE.Bone>;
@@ -48,7 +65,7 @@ export class ChefModel implements ChefLike {
   readonly earL = new THREE.Object3D(); readonly earR = new THREE.Object3D();
   readonly shakerTip = new THREE.Object3D();
   readonly handWorld = null;
-  private fallback: Chef | null = new Chef();
+  readonly ready: Promise<void>;
   private bones: Bones | null = null;
   private base = new Map<THREE.Bone, THREE.Quaternion>();
   private eyes: THREE.Sprite[] = [];
@@ -59,12 +76,12 @@ export class ChefModel implements ChefLike {
   private rHandAt = new THREE.Vector3(-9, 18, -9.5); private lHandAt = new THREE.Vector3(9, 18, -9.5);
 
   constructor() {
-    this.root.add(this.fallback!.root);
-    void this.load();
+    this.root.add(this.earL, this.earR, this.shakerTip);   // until the model gives them a head and a hand
+    this.ready = this.load();
   }
 
   private async load() {
-    const src = await loadModel(CHEF_MODEL_URL); if (!src) return;   // keep the built-in chef
+    const src = await loadModel(CHEF_MODEL_URL); if (!src) return;
     const m = SkeletonUtils.clone(src) as THREE.Group;
     const find = (n: string) => m.getObjectByName(n) as THREE.Bone | undefined;
     const bones = {} as Bones;
@@ -77,7 +94,7 @@ export class ChefModel implements ChefLike {
         mat.transparent = false; mat.depthWrite = true; mat.alphaTest = 0.5;   // the skin was exported as BLEND: draw it solid
       }
     });
-    // stand where the built-in chef stands, at the same height
+    // stand behind the stove
     // (a fresh skinned clone can't be measured until its skeleton has run, so use the file's known size)
     m.scale.setScalar(HEIGHT / MODEL_HEIGHT);
     const holder = new THREE.Group(); holder.position.set(0, KITCHEN_FLOOR, -31); holder.add(m);
@@ -104,20 +121,11 @@ export class ChefModel implements ChefLike {
     this.shaker.rotation.x = Math.PI; bones.rHand.add(this.shaker); this.shaker.visible = false;
 
     this.bones = bones;
-    if (this.fallback) { this.root.remove(this.fallback.root); this.fallback = null; }
     this.root.add(holder);
   }
 
   update(dt: number, c: ChefCtx) {
-    if (this.fallback) {   // still loading: the built-in chef acts and reports for us
-      this.fallback.update(dt, c);
-      this.headWorld.copy(this.fallback.headWorld);
-      this.fallback.earL.getWorldPosition(v1); this.earL.position.copy(this.root.worldToLocal(v1));
-      this.fallback.earR.getWorldPosition(v1); this.earR.position.copy(this.root.worldToLocal(v1));
-      this.fallback.shakerTip.getWorldPosition(v1); this.shakerTip.position.copy(this.root.worldToLocal(v1));
-      if (!this.earL.parent) this.root.add(this.earL, this.earR, this.shakerTip);
-      return;
-    }
+    if (!this.bones) return;   // still loading (or the file failed): no chef
     const B = this.bones!; this.t += dt; const t = this.t;
     for (const [b, q] of this.base) b.quaternion.copy(q);
     B.hip.parent!.updateWorldMatrix(true, true);

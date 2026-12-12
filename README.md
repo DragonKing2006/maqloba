@@ -59,7 +59,7 @@ src/shared/   config.ts (all tuning numbers) · map.ts (analytic cooker geometry
               protocol.ts (view snapshot + messages)   ← used by BOTH the browser and the server
 src/game/     Match.ts (view → visuals/sound/HUD) · sources.ts (LocalSource = solo, NetSource = online) · CameraRig.ts
 src/world/    Kitchen.ts (kitchen, stove, cooker, floors, ladders, exit) · Hazards.ts (salt, spoon, bag) · textures.ts
-src/characters/ Veggie.ts (potato, eggplant GLB, cauliflower + procedural animation) · Chef.ts · toon.ts (ink outlines)
+src/characters/ Veggie.ts (potato, eggplant GLB, cauliflower + procedural animation) · ChefModel.ts (the chef model, posed in code) · toon.ts (ink outlines)
 src/audio/    AudioManager.ts (samples + synth fallbacks, spatial) · Music.ts (maqam Hijaz score) · Voice.ts (chef lines)
 src/ui/       UI.ts + style.css (menus, lobby, HUD)        server/index.ts (authoritative rooms)
 ```
@@ -110,7 +110,7 @@ Developed by Team Potato for the ONLY ONE Game Jam.
 
 ## Assets
 ```
-public/assets/characters/   potato, eggplant, cauliflower (Team Potato GLBs), (the giant chef is built in code)
+public/assets/characters/   potato, eggplant, cauliflower (Team Potato GLBs), chef (Fatty Chef + moustache)
 public/assets/models/       kitchen (KayKit), props (MilkAndBanana cookware), hazards (bag, wooden spoon, salt shaker), cooker (built in code)
 public/assets/textures/pbr  Poly Haven / ambientCG 1k materials     public/assets/hdri   reflections
 public/assets/particles/    Kenney particle atlas                    public/assets/ui     Kenney icons

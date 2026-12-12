@@ -27,7 +27,7 @@ Developers: **Yousef Odeh, Yara Abbadi, Shahed Alkaddoumi, Salma Deiranieh**.
 Pressure cooker shell + hollow three-floor interior, steamer plates, ladders, rails, exit ledge and golden ring, stove and flames,
 pressure gauges (Arabic numerals), maqlouba rice dome + serving tray (defeat finale), spice bowls, salt crystals and warning rings,
 Jordanian flag (drawn from its geometry), Arabic signs, Levantine tile band, inline SVG HUD icons, the maqam Hijaz procedural score,
-synthesized sound effects, the version 1.0 chef (still the fallback in 1.1; restyled to match the team's key art: round rosy face, handlebar moustache, red neckerchief, puffy toque), fallback potato/cauliflower (used only if a model fails to load).
+synthesized sound effects, fallback potato/cauliflower (used only if a model fails to load).
 
 **AI-assisted development:** Team Potato used an AI coding assistant (Anthropic Claude) to help write the game's code,
 under the team's direction. The 3D models, the chef's voice recordings and the game design are Team Potato's own work.
@@ -58,7 +58,7 @@ The music and the other sounds are by the human creators credited above. Check t
 All audio was converted to AAC `.m4a` with macOS `afconvert` (no other edits). The procedural Hijaz score in `src/audio/Music.ts` now only plays if a recording fails to load.
 
 ## Downloaded but not used
-KernelCAD "Chef NPC" (CC0) and Poly Molly "Baker" (Poly Molly Free License): tried; replaced by the built-in chef restyled to match the team's key art (Poly Molly's blocky style did not match). Neither file is shipped.
+KernelCAD "Chef NPC" (CC0) and Poly Molly "Baker" (Poly Molly Free License): tried, then not used. Neither file is shipped.
 Poly Haven photoscanned props: replaced by stylized KayKit/MilkAndBanana props to keep one visual style.
 Kenney UI Pack: only blue/green/grey/red/yellow skins exist; the custom kitchen-themed UI was kept and Kenney game icons used instead.
 

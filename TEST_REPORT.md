@@ -37,7 +37,7 @@ ladder climb reaches floor 2 · moving while watched is detected / standing stil
 ## Asset-library integration pass — checked in the browser
 | Check | Result |
 |---|---|
-| Chef: Poly Molly model was tried, then replaced by the built-in chef restyled to the team's key art (round rosy face, handlebar moustache, red neckerchief, toque) — seen on the menu | PASS |
+| Chef: the "Fatty Chef" model with a moustache (v1.1) — seen on the menu and in matches | PASS |
 | Loading screen shows the team's key art full-bleed with the progress bar | PASS |
 | Golden Arabic logo on the main menu | PASS |
 | Stylized KayKit kitchen (counters, sink, cabinets, fridge, jars, crates) + MilkAndBanana cookware | PASS |

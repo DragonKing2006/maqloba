@@ -5,9 +5,8 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js';
-import { Chef } from './characters/Chef';
 
-interface Item { id: string; file: string | null; name: string; by: string; licence: string; where: string }
+interface Item { id: string; file: string; name: string; by: string; licence: string; where: string }
 interface Group { title: string; items: Item[] }
 
 const TEAM = 'Team Potato', OWN = 'Team Potato original (game jam entry)', CC0 = 'CC0 1.0 (public domain)';
@@ -22,7 +21,6 @@ const GROUPS: Group[] = [
     { id: 'eggplant', file: C + 'eggplant/Eggplant_Team_Toon.glb', name: 'Eggplant · الباذنجان', by: TEAM, licence: OWN, where: 'Playable character' },
     { id: 'cauliflower', file: C + 'cauliflower/Cauliflower_Team_Toon.glb', name: 'Cauliflower · الزهرة', by: TEAM, licence: OWN, where: 'Playable character' },
     { id: 'chef', file: C + 'chef/fatty_chef_mustache.glb', name: 'The Chef · الشيف', by: 'Chenchanchong — "Fatty Chef" (Sketchfab), with a moustache by Borgen; combined by Team Potato', licence: 'CC-BY 4.0', where: 'The giant chef watching over the pot (version 1.1)' },
-    { id: 'chef-v1', file: null, name: 'The Chef, version 1.0', by: TEAM + ' (built in code, styled after the key art)', licence: OWN, where: 'Version 1.0 chef; still stands in while the model loads' },
   ] },
   { title: 'Team Potato props', items: [
     { id: 'bag', file: H + 'escape_bag.glb', name: 'Tatreez escape bag', by: TEAM, licence: OWN, where: 'The one escape bag (floor 2)' },
@@ -51,7 +49,7 @@ const GROUPS: Group[] = [
 const loader = new GLTFLoader();
 const cache = new Map<string, THREE.Object3D>();
 async function load(it: Item): Promise<THREE.Object3D> {
-  if (!cache.has(it.id)) cache.set(it.id, it.file ? (await loader.loadAsync(it.file)).scene : new Chef().root);
+  if (!cache.has(it.id)) cache.set(it.id, (await loader.loadAsync(it.file)).scene);
   if (it.id === 'chef') return fitSkinned(cache.get(it.id)!);
   const o = cache.get(it.id)!.clone(true);
   // fit: 2 units tall/wide, standing on y = 0, centred
@@ -100,7 +98,7 @@ async function open(it: Item) {
   document.querySelectorAll('.card').forEach((c) => c.classList.toggle('on', (c as HTMLElement).dataset.id === it.id));
   const info = document.getElementById('info')!;
   info.innerHTML = `<h2>${it.name}</h2><p><b>Made by:</b> ${it.by}</p><p><b>Licence:</b> ${it.licence}</p><p><b>In the game:</b> ${it.where}</p>` +
-    (it.file ? `<p><a href="${it.file}" download>Download ${it.file.split('/').pop()}</a>${it.file.endsWith('.gltf') ? ' (with its .bin and texture in the same folder)' : ''}</p>` : '<p>Built in code: see <code>src/characters/Chef.ts</code></p>') +
+    (`<p><a href="${it.file}" download>Download ${it.file.split('/').pop()}</a>${it.file.endsWith('.gltf') ? ' (with its .bin and texture in the same folder)' : ''}</p>`) +
     `<p id="hint">Drag to turn · scroll to zoom</p>`;
   history.replaceState(null, '', '#' + it.id);
   const o = await load(it);
