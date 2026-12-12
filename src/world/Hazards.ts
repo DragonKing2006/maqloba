@@ -193,7 +193,8 @@ export class BagView {
     this.glow.scale.set(2.2, 2.2, 1); this.glow.position.y = 0.45; this.root.add(this.glow);
   }
 
-  // The escape bag model (Quaternius "Bags", CC0): warm burlap tint and a golden outline.
+  // The escape bag: Team Potato's burlap bag (burlap_bag.blend) — tatreez cross-stitch band,
+  // red twisted rope, tassels and a wooden Petra tag. Its own textures are kept; we add a thin gold outline.
   private async useModelSack() {
     const m = await model('./assets/models/hazards/escape_bag.glb'); if (!m) return;
     const b = new THREE.Box3().setFromObject(m), sz = b.getSize(new THREE.Vector3());
@@ -202,8 +203,14 @@ export class BagView {
     m.position.set(-(b.min.x + b.max.x) / 2, -b.min.y, -(b.min.z + b.max.z) / 2);
     this.sack.clear(); this.sack.add(g);
     meshesOf(m).forEach((mm) => {
-      mm.material = new THREE.MeshStandardMaterial({ color: 0xc8995a, roughness: 0.95, flatShading: true });
-      mm.castShadow = true; outlineWorld(mm, 0.035, 0xffc857);
+      // Blender exports its fabric "sheen" at full white strength, which washes the bag out under the
+      // game's lights: use plain matte materials with the same textures and colours instead.
+      const src = mm.material as THREE.MeshPhysicalMaterial;
+      if (src.type === 'MeshPhysicalMaterial') {
+        mm.material = new THREE.MeshStandardMaterial({ name: src.name, map: src.map, color: src.color, roughness: Math.max(0.85, src.roughness), metalness: 0 });
+        src.dispose();
+      }
+      mm.castShadow = true; outlineWorld(mm, 0.018, 0xffc857);
     });
   }
 
