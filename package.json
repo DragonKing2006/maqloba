@@ -10,7 +10,7 @@
     "preview": "vite preview",
     "server": "node server/index.ts",
     "check": "node tests/sim.check.ts && node tests/online.check.ts",
-    "zip": "rm -f Maqlouba-Web.zip && cd dist && zip -qr ../Maqlouba-Web.zip . -x '.*' '*/.*'",
+    "zip": "rm -f Maqlouba-Web.zip && cd dist && zip -qr ../Maqlouba-Web.zip . -x '.*' '*/.*' && cd ../launcher && zip -q ../Maqlouba-Web.zip 'Play on Mac.command' 'Play on Windows.bat' 'HOW TO PLAY.txt' && cd .. && zip -q Maqlouba-Web.zip launcher/serve.ps1",
     "start": "node server/index.ts"
   },
   "dependencies": {

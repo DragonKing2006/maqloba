@@ -15,6 +15,7 @@ npm run server     # multiplayer server at ws://localhost:8790 (only needed for 
 npm run build      # production build in dist/ (typechecks client + server first)
 npm run preview    # serve dist/
 npm run zip        # dist/ → Maqlouba-Web.zip (index.html at the root, for itch.io)
+                   # also adds launchers/ so the zip plays offline (see below)
 npm run check      # headless rules check + real online check (starts its own servers)
 ```
 
@@ -69,6 +70,11 @@ npm run build && npm run zip        # upload Maqlouba-Web.zip to itch.io as an H
 ```
 Without `VITE_MULTIPLAYER_URL` the build still plays solo; online shows "NO SERVER CONFIGURED". For testing,
 any build accepts `?server=wss://host` in the page URL. Production never falls back to localhost.
+
+**Playing the zip offline:** browsers block a game opened straight from a file (`file://`): the page shows with no
+styles and the game never starts. So the zip also carries `Play on Windows.bat` (a tiny PowerShell web server, built into
+Windows), `Play on Mac.command` (Python's web server) and `HOW TO PLAY.txt`, from `launcher/`. They serve the folder on
+`localhost` only and open the browser. If someone still double-clicks `index.html`, the page shows how to start it instead.
 
 **Multiplayer server:** itch.io and GitHub Pages only host static files. Deploy `server/` separately:
 - Fly.io (`fly.toml` + `Dockerfile`, WebSockets supported): `flyctl launch --copy-config && flyctl deploy`.

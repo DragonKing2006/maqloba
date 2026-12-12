@@ -10,6 +10,24 @@
   <link rel="preload" as="image" href="./assets/branding/maqlouba_logo.png" />
 </head>
 <body>
+<!-- Opened by double-clicking index.html (a file:// address)? Browsers block the game's code, styles and
+     models there, so the page would look broken. This plain script still runs and explains what to do. -->
+<script>
+  if (location.protocol === 'file:') document.addEventListener('DOMContentLoaded', function () {
+    var d = document.createElement('div');
+    d.id = 'file-open-help';
+    d.style.cssText = 'position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:24px;background:#1a0f0a;color:#fff3dc;font:16px/1.6 system-ui,sans-serif;overflow:auto';
+    d.innerHTML = '<div style="max-width:620px;background:#2b1a10;border:3px solid #ffc857;border-radius:18px;padding:28px 32px;box-shadow:0 12px 40px #0008">' +
+      '<h1 style="margin:0 0 8px;color:#ffc857;font-size:30px">مقلوبة — MAQLOUBA</h1>' +
+      '<p style="margin:0 0 14px">Browsers can\'t run this game when <b>index.html</b> is opened straight from the folder. Start it with the launcher in the same folder instead:</p>' +
+      '<ul style="margin:0 0 14px;padding-left:22px"><li><b>Windows:</b> double-click <b>Play on Windows.bat</b></li>' +
+      '<li><b>Mac:</b> right-click <b>Play on Mac.command</b> → Open</li></ul>' +
+      '<p style="margin:0 0 18px">Or play online: <a style="color:#ffc857" href="https://dragonking2006.github.io/maqloba/">dragonking2006.github.io/maqloba</a></p>' +
+      '<p dir="rtl" style="margin:0;border-top:1px solid #ffc85755;padding-top:14px">المتصفح ما بشغّل اللعبة إذا فتحت index.html مباشرة. ' +
+      'على ويندوز دبل كليك على <b>Play on Windows.bat</b>، وعلى الماك كليك يمين على <b>Play on Mac.command</b> ثم Open. أو العبها أونلاين من الرابط فوق.</p></div>';
+    document.body.appendChild(d);
+  });
+</script>
   <div id="game"></div>
   <div id="shade-top" class="shade"></div><div id="shade-bot" class="shade"></div>
   <div id="vignette"></div>

@@ -1,0 +1,34 @@
+﻿MAQLOUBA - by Team Potato
+=========================
+
+Browsers will not run a game opened straight from a file, so double-clicking
+index.html shows a page with no design. First extract (unzip) the whole folder,
+then start the game with a launcher:
+
+  Windows : double-click  "Play on Windows.bat"
+            (if Windows SmartScreen warns you: More info -> Run anyway)
+
+  Mac     : right-click  "Play on Mac.command"  -> Open -> Open
+            (right-click the first time, because the file is not from the App Store)
+
+  Linux   : run   sh "Play on Mac.command"
+
+The game opens in your browser. Keep the small black window open while you play;
+close it to stop.
+
+No install needed? Play online:  https://dragonking2006.github.io/maqloba/
+
+---------------------------------------------------------------
+مقلوبة - Team Potato
+
+المتصفح ما بشغّل اللعبة إذا فتحت index.html مباشرة من الملف، فبتطلع الصفحة بدون ستايل.
+فك ضغط الملف (Extract) أول، وبعدين شغّلها من الملف المناسب:
+
+  ويندوز : دبل كليك على  "Play on Windows.bat"
+           (إذا طلع تحذير SmartScreen: More info ثم Run anyway)
+
+  ماك    : كليك يمين على  "Play on Mac.command"  ثم Open ثم Open
+
+اللعبة بتفتح بالمتصفح. خلي الشباك الأسود مفتوح وانت بتلعب، وسكّره لما تخلص.
+
+أو العبها أونلاين:  https://dragonking2006.github.io/maqloba/
