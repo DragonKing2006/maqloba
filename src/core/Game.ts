@@ -125,20 +125,18 @@ export class Game {
     this.resize();
     this.renderer.setAnimationLoop(() => this.frame());
     if (import.meta.env.DEV) (window as unknown as { __mq: unknown }).__mq = this;   // test hook (dev builds only)
-    void this.load();
+    // No loading screen: the menu shows at once and the models and sounds load behind it.
+    this.state = 'menu';
+    this.ready = this.load();
   }
+  private ready: Promise<void>;
+  private loaded = false;
 
   // ------------------------------------------------------------ boot
   private async load() {
     loadParticleAtlas();
-    let f = 0;
-    const set = (x: number, txt?: string) => { f = Math.max(f, x); this.ui.loading(f, txt); };
-    await Promise.all([
-      preload((k) => set(k * 0.6, 'Loading the vegetables…')),
-      this.audio.prefetch((k) => set(0.6 + k * 0.3, 'Sharpening the spoon…')),
-    ]);
+    await Promise.all([preload(() => {}), this.audio.prefetch(() => {})]);
     await this.portraits();
-    set(1, 'Ready!');
     // menu cast: the three vegetables peeking over the rim
     const spots: [Veg, number][] = [['eggplant', 0.62], ['potato', 0.95], ['cauliflower', 1.28]];
     for (const [veg, a] of spots) {
@@ -146,9 +144,11 @@ export class Game {
       v.root.position.set(Math.cos(a) * 12.4, RIM_Y - 1.2, Math.sin(a) * 12.4);
       v.root.rotation.y = Math.atan2(Math.cos(a), Math.sin(a));
       v.root.scale.setScalar(2.6);
+      v.root.visible = !this.match;
       this.scene.add(v.root); this.menuVeg.push(v);
     }
-    this.goMenu();
+    this.loaded = true;
+    if (!this.match) { this.audio.music?.start('menu'); this.audio.startAmbience('kitchen'); }
   }
 
   // Render each vegetable once into a small portrait for cards, lobby and HUD.
@@ -185,6 +185,12 @@ export class Game {
   }
 
   private action(a: string, d?: string) {
+    // Starting a game needs the models: if someone is quicker than the download, wait for it, then carry on.
+    if (!this.loaded && (a === 'solo' || a === 'solo-go' || a === 'online')) {
+      this.ui.toast('LOADING…', 60);
+      void this.ready.then(() => { this.ui.toast('READY!', 0.6); this.action(a, d); });
+      return;
+    }
     switch (a) {
       case 'solo': this.ui.cards('solo-cards', this.soloVeg); this.ui.show('select'); break;
       case 'pick':

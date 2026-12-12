@@ -52,6 +52,7 @@ Bugs fixed in this pass: Mixamo bone names lost their `:` in three.js (chef fell
 ## Chef voice recordings
 | Check | Result |
 |---|---|
+| No loading screen: the menu shows at once while models and sounds load behind it; pressing Play Solo before loading finishes shows LOADING… and continues by itself (1.8 s in the test) | PASS |
 | All 33 chef voice recordings load and decode in the browser; every chef moment plays a recording (browser voice used 0 times) | PASS |
 | New chef lines fire at their moments: "وين رايح؟" when a vegetable climbs a floor, "رجّع الكيس!" when the bag carrier reaches floor 3, "وينك؟" when a floor-1 watch ends with nobody caught | PASS |
 | Listening to the mix with the music | NOT TESTED (no one listened in this session) |

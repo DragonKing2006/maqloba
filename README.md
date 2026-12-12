@@ -82,6 +82,11 @@ Windows), `Play on Mac.command` (Python's web server) and `HOW TO PLAY.txt`, fro
 Env: `PORT`, `ALLOWED_ORIGINS` (comma list, `*.itch.zone` style wildcards), `HEAT_SECONDS`, `RECONNECT_GRACE`.
 Public deployment has **not** been done (it needs the team's own Fly/Render account) — see TEST_REPORT.md.
 
+## Team Potato's 3D models
+
+All the team's models (characters, bag, rice, salt, majlis room, maqluba) with their Blender sources, previews and
+where each one appears in the game: see [`team-models/`](team-models/).
+
 ## itch.io description
 
 مقلوبة — MAQLOUBA

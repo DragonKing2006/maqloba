@@ -217,6 +217,15 @@ export class Kitchen {
     m.position.set(-(b.min.x + b.max.x) / 2, KITCHEN_FLOOR - b.min.y, -65 - b.max.z - 0.5);   // open front faces the kitchen
     m.traverse((o) => { if ((o as THREE.Mesh).isMesh) { o.receiveShadow = false; o.castShadow = false; } });
     this.root.add(m);
+    // Team Potato's maqluba waits on the majlis side table (SideTable in build_majlis.py: x -2.3, y 1.3, top 0.62 m;
+    // Blender's y becomes -z). The dish is modelled at 1 unit = 10 cm and the room at 1 unit = 1 m.
+    void model('./assets/models/props/maqluba.glb').then((d) => {
+      if (!d) return;
+      d.scale.setScalar(0.1 * S);
+      d.position.copy(m.position).add(new THREE.Vector3(-2.3, 0.62, -1.3).multiplyScalar(S));
+      d.rotation.y = 0.4;
+      this.root.add(d);
+    });
     // warm lamp light inside the room (its own Blender lights are not exported)
     const lamp = new THREE.PointLight(0xffb070, 90, 260, 1.0); lamp.position.set(0, KITCHEN_FLOOR + 48, -65 - (b.max.z - b.min.z) * 0.45); this.root.add(lamp);
     const sun = new THREE.PointLight(0xffc890, 50, 160, 1.0); sun.position.set(55, KITCHEN_FLOOR + 30, -120); this.root.add(sun);

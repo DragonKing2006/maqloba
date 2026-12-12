@@ -18,7 +18,6 @@ button { font-family: inherit; }
 .screen { position: fixed; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; z-index: 10; text-align: center; }
 .screen.show { display: flex; animation: pop .28s cubic-bezier(.2, 1.4, .4, 1); }
 .screen.dim { background: radial-gradient(ellipse at center, rgba(20, 14, 10, .55), rgba(10, 7, 5, .85)); }
-#s-loading { background: radial-gradient(ellipse at 50% 60%, #3b2a1d, #120d0a 70%); }
 #s-select, #s-online, #s-lobby, #s-howto, #s-settings, #s-credits { background: linear-gradient(180deg, rgba(18, 13, 10, .25), rgba(18, 13, 10, .75)); }
 @keyframes pop { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
 
@@ -187,18 +186,11 @@ h2, .btn, .floor, .banner b, .result-title, .title-en, .tagline, .card b, .toast
 .menu-col .logo { width: auto; height: clamp(150px, 30vh, 300px); max-width: 44vw; margin-left: -14px; margin-bottom: -14px; }
 .menu-col .menu-buttons { margin-top: 6px; gap: 8px; }
 .menu-col .btn { padding-top: 8px; padding-bottom: 8px; }
-#s-loading .logo { width: clamp(260px, 34vw, 480px); }
 @keyframes logo-float { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-8px) rotate(-1deg); } }
 @media (prefers-reduced-motion: reduce) { .logo { animation: none; } }
 
 /* loading screen: the team's key art, full-bleed, with the progress bar on a soft dark band */
-#s-loading { padding: 0; background: #120d0a; }
-#s-loading .keyart { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; animation: keyart-in 1.2s ease-out both; }
-#s-loading .load-foot { position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 24px 28px; display: flex; flex-direction: column; align-items: center; gap: 8px;
   background: linear-gradient(0deg, rgba(18, 13, 10, .92), rgba(18, 13, 10, .6) 60%, rgba(18, 13, 10, 0)); }
-#s-loading .bar { margin-top: 4px; }
-#s-loading .hint { text-shadow: 0 2px 0 #000; }
-@keyframes keyart-in { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }
 
 /* credits: the developers */
 .credits .lead { font-size: 17px; text-align: center; }

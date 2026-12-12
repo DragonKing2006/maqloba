@@ -6,14 +6,14 @@ import type { LobbySeat } from '../shared/protocol';
 // DOM-side of the game: screens, HUD, banners, prompts and subtitles. Pure presentation:
 // every button just reports an action string to Game.
 
-export type Screen = 'loading' | 'menu' | 'select' | 'online' | 'lobby' | 'howto' | 'settings' | 'credits' | 'pause' | 'result' | null;
+export type Screen = 'menu' | 'select' | 'online' | 'lobby' | 'howto' | 'settings' | 'credits' | 'pause' | 'result' | null;
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 
 export class UI {
   onAction: (a: string, data?: string) => void = () => {};
   portraits: Partial<Record<Veg, string>> = {};
-  screen: Screen = 'loading';
+  screen: Screen = 'menu';
   private bannerKey = '';
   private toastT = 0; private subT = 0;
   private lastHover: Element | null = null;
@@ -40,7 +40,6 @@ export class UI {
   }
   hud(on: boolean) { $('hud').classList.toggle('hidden', !on); if (!on) { this.vignette(0); this.banner(null); this.prompt(null); } }
 
-  loading(f: number, text?: string) { $('load-bar').style.width = `${Math.round(f * 100)}%`; if (text) $('load-text').textContent = text; }
 
   // ---------------- character cards ----------------
   cards(hostId: string, selected: Veg | null, taken: Veg[] = []) {
