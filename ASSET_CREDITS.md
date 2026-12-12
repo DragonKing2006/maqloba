@@ -19,6 +19,7 @@ Developers: **Yousef Odeh, Yara Abbadi, Shahed Alkaddoumi, Salma Deiranieh**.
 | Floor 1 rice | `models/props/rice.glb` (source: `rice.blend` / `build_rice.py`) | Team Potato's golden (turmeric) rice grain and rice-mound core. The game rebuilds each mound by scattering about 700 copies of the grain over the core (one instanced draw call), turning floor 1's obstacles into rice mounds with loose handfuls of grains across the plate. |
 | Floor 2 salt | `models/props/salt.glb` (source: `salt.blend` / `build_salt.py`) | Team Potato's coarse salt crystal and salt-mound core: salt spilled round each spice jar (rebuilt the same way as the rice), and loose pinches across the floor. |
 | Falling salt chunks | `models/hazards/salt_chunks.glb` (source: `salt_chunks.blend` / `build_salt_chunks.py`) | Team Potato's four game-sized salt chunks (one bevelled crystal, one with a smaller crystal grown in, two stuck together, a cluster of three); the salt storm's falling crystals take them in turn. |
+| The finished maqluba | `models/props/maqluba.glb` (source: `maqluba_game.glb` / `build_maqluba_game.py`) | Team Potato's flipped golden rice dome on a white plate, with fried eggplant and tomato slices, almonds, parsley, and meat and eggplant in the sides (4.3k triangles, one rice texture). It is the dish revealed when the pot flips over at the end of a match nobody escapes; the cooked vegetables are rested on top of it. |
 | Sketches / previews | `references/*.png` | Modelling references (not shipped). |
 | Map layout, three-floor cooker, game design | — | Team Potato. |
 

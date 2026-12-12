@@ -418,8 +418,35 @@ export class Kitchen {
     this.reveal.add(tray, rice, slices, pine);
     this.reveal.visible = false;
     this.riceTop = STOVE_TOP + 0.6 + (R - 0.3) * 0.85;
+    void this.useTeamDish([tray, rice, slices, pine]);
+  }
+
+  // Team Potato's maqluba (maqluba_game.glb) replaces the stand-in dish once loaded. Its rice dome is
+  // 2.0 across, so it is scaled up to fill the pot it was cooked in; the plate's underside sits on the stove.
+  private async useTeamDish(standIns: THREE.Object3D[]) {
+    const m = await model('./assets/models/props/maqluba.glb'); if (!m) return;
+    const k = (2 * (R - 0.3)) / 2.0;
+    m.scale.setScalar(k); m.position.y = STOVE_TOP;
+    m.traverse((o) => { if ((o as THREE.Mesh).isMesh) o.castShadow = o.receiveShadow = true; });
+    this.riceTop = new THREE.Box3().setFromObject(m).max.y;   // measured before parenting: in the reveal's own space
+    standIns.forEach((o) => this.reveal.remove(o));
+    this.reveal.add(m); this.dish = m;
   }
   riceTop = 0;
+  private dish: THREE.Object3D | null = null;   // the team's maqluba, once loaded (vegetables are rested on it)
+  // Where something `r` wide can rest on the dish at (x, z), in the reveal's own space: the highest point
+  // under its footprint (rays dropped from above), so it sits on the toppings rather than sinking between them.
+  dishY(x: number, z: number, r = 1.4) {
+    if (!this.dish) return this.riceTop - 0.4;
+    this.reveal.updateWorldMatrix(true, true);
+    let top = -Infinity;
+    for (const [dx, dz] of [[0, 0], [r, 0], [-r, 0], [0, r], [0, -r]]) {
+      const from = this.reveal.localToWorld(new THREE.Vector3(x + dx, this.riceTop + 10, z + dz));
+      const hit = new THREE.Raycaster(from, new THREE.Vector3(0, -1, 0)).intersectObject(this.dish, true)[0];
+      if (hit) top = Math.max(top, this.reveal.worldToLocal(hit.point).y);
+    }
+    return top > -Infinity ? top - 0.15 : this.riceTop - 0.4;
+  }
 
   // t in seconds since the defeat: 0–1.8 flip the pot over onto the tray, 2.2–3.4 lift it off (the reveal).
   flip(t: number) {

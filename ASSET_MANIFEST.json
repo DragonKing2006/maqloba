@@ -986,6 +986,12 @@
    "bytes": 23740,
    "source": "Team Potato (salt_chunks.blend)",
    "license": "Team Potato original (jam entry)"
+  },
+  {
+   "file": "assets/models/props/maqluba.glb",
+   "bytes": 1792272,
+   "source": "Team Potato (maqluba_game.glb, build_maqluba_game.py)",
+   "license": "Team Potato original (jam entry)"
   }
  ]
 }

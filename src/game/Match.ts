@@ -322,7 +322,7 @@ export class Match {
       [...this.bodies.values()].forEach((b, i, all) => {
         this.c.kitchen.reveal.attach(b.v.root);
         const a = (i - (all.length - 1) / 2) * 0.9;
-        b.v.root.position.set(Math.sin(a) * 2.6, top - 0.4, Math.cos(a) * 2.6); b.v.root.rotation.set(0, 0, 0); b.v.root.scale.setScalar(2.2);
+        b.v.root.position.set(Math.sin(a) * 2.6, this.c.kitchen.dishY(Math.sin(a) * 2.6, Math.cos(a) * 2.6), Math.cos(a) * 2.6); b.v.root.rotation.set(0, 0, 0); b.v.root.scale.setScalar(2.2);
         b.blob.visible = false;
       });
       P.emit(FX.sparkle(0, top + 3, 0, [0xffc857, 0xffffff, 0xe7b85a], 140));
