@@ -27,7 +27,7 @@ Developers: **Yousef Odeh, Yara Abbadi, Shahed Alkaddoumi, Salma Deiranieh**.
 Pressure cooker shell + hollow three-floor interior, steamer plates, ladders, rails, exit ledge and golden ring, stove and flames,
 pressure gauges (Arabic numerals), maqlouba rice dome + serving tray (defeat finale), spice bowls, salt crystals and warning rings,
 Jordanian flag (drawn from its geometry), Arabic signs, Levantine tile band, inline SVG HUD icons, the maqam Hijaz procedural score,
-synthesized sound effects, the giant AI chef (restyled to match the team's key art: round rosy face, handlebar moustache, red neckerchief, puffy toque), fallback potato/cauliflower (used only if a model fails to load).
+synthesized sound effects, the version 1.0 chef (still the fallback in 1.1; restyled to match the team's key art: round rosy face, handlebar moustache, red neckerchief, puffy toque), fallback potato/cauliflower (used only if a model fails to load).
 
 **AI-assisted development:** Team Potato used an AI coding assistant (Anthropic Claude) to help write the game's code,
 under the team's direction. The 3D models, the chef's voice recordings and the game design are Team Potato's own work.
@@ -36,6 +36,8 @@ The music and the other sounds are by the human creators credited above. Check t
 ## Third-party assets (shipped)
 | Asset | Creator | Source | Licence | Local files | Usage / changes |
 |---|---|---|---|---|---|
+| "Fatty Chef" (the chef, version 1.1) | Chenchanchong | https://sketchfab.com/3d-models/fatty-chef-c6ce0d6f474d4a7da3ec39d3eca25598 | **CC-BY 4.0 — attribution required** | `characters/chef/fatty_chef_mustache.glb` | The giant chef from version 1.1. Combined with the moustache below by Team Potato in Blender; the game poses his bones itself (lean, head turn, red eyes, arms, jaw). For the web its 128 facial blend shapes were removed and its textures shrunk to 1024 px. |
+| "Mustache" | Borgen (@swedenbrainstew) | https://sketchfab.com/3d-models/mustache-e710efe4757c49089760d9a84d32fd7e | **CC-BY 4.0 — attribution required** | (inside `characters/chef/fatty_chef_mustache.glb`) | The chef's moustache, added by Team Potato. |
 | KayKit Restaurant Bits 1.0 | Kay Lousberg | https://github.com/KayKit-Game-Assets/KayKit-Restaurant-Bits-1.0 | CC0 1.0 | `models/kitchen/*.gltf/.bin`, `restaurantbits_texture.png`, `LICENSE.txt` | Counters (backsplash, sink), cabinets, fridge, paper-towel shelf, dish rack, jars, crates, table, chair, big pot, plate. Scaled ×12–18. |
 | Cooking Assets (wooden spoon, salt shaker, stock pot, Dutch oven, kettle, mortar & pestle, rolling pin, mixing/serving bowls, frying pan, ladle, ceramic pot, whisk) | MilkAndBanana | https://poly.pizza/bundle/Cooking-Assets-FKGoA2lmGL | CC0 1.0 | `models/props/*.glb`, `models/hazards/wooden_spoon.glb`, `models/hazards/salt_shaker.glb` | Counter cookware; the giant stirring-spoon blade; the chef's salt shaker. Fitted by bounding box; outlined. |
 | HDRI "warm_restaurant" (1k) | Poly Haven | https://polyhaven.com/a/warm_restaurant | CC0 1.0 | `hdri/warm_restaurant_1k.hdr` | Reflections only. |

@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { Chef } from './characters/Chef';
 
 interface Item { id: string; file: string | null; name: string; by: string; licence: string; where: string }
@@ -20,7 +21,8 @@ const GROUPS: Group[] = [
     { id: 'potato', file: C + 'potato/Potato_Team_Rigged.glb', name: 'Potato · البطاطا', by: TEAM, licence: OWN, where: 'Playable character (bone-rigged)' },
     { id: 'eggplant', file: C + 'eggplant/Eggplant_Team_Toon.glb', name: 'Eggplant · الباذنجان', by: TEAM, licence: OWN, where: 'Playable character' },
     { id: 'cauliflower', file: C + 'cauliflower/Cauliflower_Team_Toon.glb', name: 'Cauliflower · الزهرة', by: TEAM, licence: OWN, where: 'Playable character' },
-    { id: 'chef', file: null, name: 'The Chef · الشيف', by: TEAM + ' (built in code, styled after the key art)', licence: OWN, where: 'The giant chef watching over the pot' },
+    { id: 'chef', file: C + 'chef/fatty_chef_mustache.glb', name: 'The Chef · الشيف', by: 'Chenchanchong — "Fatty Chef" (Sketchfab), with a moustache by Borgen; combined by Team Potato', licence: 'CC-BY 4.0', where: 'The giant chef watching over the pot (version 1.1)' },
+    { id: 'chef-v1', file: null, name: 'The Chef, version 1.0', by: TEAM + ' (built in code, styled after the key art)', licence: OWN, where: 'Version 1.0 chef; still stands in while the model loads' },
   ] },
   { title: 'Team Potato props', items: [
     { id: 'bag', file: H + 'escape_bag.glb', name: 'Tatreez escape bag', by: TEAM, licence: OWN, where: 'The one escape bag (floor 2)' },
@@ -50,6 +52,7 @@ const loader = new GLTFLoader();
 const cache = new Map<string, THREE.Object3D>();
 async function load(it: Item): Promise<THREE.Object3D> {
   if (!cache.has(it.id)) cache.set(it.id, it.file ? (await loader.loadAsync(it.file)).scene : new Chef().root);
+  if (it.id === 'chef') return fitSkinned(cache.get(it.id)!);
   const o = cache.get(it.id)!.clone(true);
   // fit: 2 units tall/wide, standing on y = 0, centred
   const g = new THREE.Group(); g.add(o);
@@ -57,6 +60,16 @@ async function load(it: Item): Promise<THREE.Object3D> {
   o.scale.multiplyScalar(s);
   b = new THREE.Box3().setFromObject(o); const c = b.getCenter(new THREE.Vector3());
   o.position.sub(new THREE.Vector3(c.x, b.min.y, c.z));
+  return g;
+}
+
+// The skinned chef can't be measured before its skeleton runs and comes in a T-pose: show him at his known size
+// (1.8 m) with arms lowered, using SkeletonUtils so the clone keeps its own skeleton.
+function fitSkinned(src: THREE.Object3D) {
+  const o = SkeletonUtils.clone(src); const g = new THREE.Group(); g.add(o);
+  o.scale.setScalar(2 / 1.8);
+  o.traverse((n) => { const m = n as THREE.Mesh; if (m.isMesh) { m.frustumCulled = false; const mt = m.material as THREE.MeshStandardMaterial; mt.transparent = false; mt.depthWrite = true; mt.alphaTest = 0.5; } });
+  for (const [name, z] of [['CC_Base_L_Upperarm_050', -1.2], ['CC_Base_R_Upperarm_078', 1.2]] as const) { const b = o.getObjectByName(name); if (b) b.rotateOnWorldAxis(new THREE.Vector3(0, 0, 1), z); }
   return g;
 }
 

@@ -1,7 +1,7 @@
 {
   "name": "maqlouba",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "MAQLOUBA - One Bag. One Escape. Only One Winner. A 3D browser game by Team Potato.",
   "type": "module",
   "scripts": {

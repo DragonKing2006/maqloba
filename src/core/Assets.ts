@@ -23,7 +23,7 @@ const KIT = ['kitchencounter_straight_A_backsplash', 'kitchencounter_straight_A_
 const PROPS = ['stock_pot', 'dutch_oven', 'kettle', 'mortar_and_pestle', 'rolling_pin', 'mixing_bowl', 'serving_bowl', 'frying_pan', 'laddle', 'ceramic_pot_large'];
 export const PRELOAD = [
   ...KIT.map((f) => `./assets/models/kitchen/${f}.gltf`), ...PROPS.map((f) => `./assets/models/props/${f}.glb`),
-  './assets/models/kitchen/majlis_room.glb', './assets/models/props/rice.glb', './assets/models/props/salt.glb', './assets/models/props/maqluba.glb', './assets/models/hazards/escape_bag.glb', './assets/models/hazards/wooden_spoon.glb', './assets/models/hazards/salt_shaker.glb', './assets/models/hazards/salt_chunks.glb',
+  './assets/models/kitchen/majlis_room.glb', './assets/characters/chef/fatty_chef_mustache.glb', './assets/models/props/rice.glb', './assets/models/props/salt.glb', './assets/models/props/maqluba.glb', './assets/models/hazards/escape_bag.glb', './assets/models/hazards/wooden_spoon.glb', './assets/models/hazards/salt_shaker.glb', './assets/models/hazards/salt_chunks.glb',
   './assets/characters/eggplant/Eggplant_Team_Toon.glb', './assets/characters/potato/Potato_Team_Rigged.glb',
   './assets/characters/cauliflower/Cauliflower_Team_Toon.glb',
 ];

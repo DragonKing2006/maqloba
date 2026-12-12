@@ -13,7 +13,8 @@ import { AudioManager } from '../audio/AudioManager';
 import { Voice } from '../audio/Voice';
 import { UI } from '../ui/UI';
 import { Kitchen } from '../world/Kitchen';
-import { Chef, type ChefLike } from '../characters/Chef';
+import type { ChefLike } from '../characters/Chef';
+import { ChefModel } from '../characters/ChefModel';
 import { makeVeggie, type Veggie } from '../characters/Veggie';
 import { Particles, PARTICLE_SCALE, loadParticleAtlas, FX } from '../systems/Particles';
 import { Match } from '../game/Match';
@@ -36,7 +37,7 @@ export class Game {
   private voice = new Voice(this.audio, this.settings.data);
   private ui = new UI(this.audio, this.settings);
   private kitchen: Kitchen;
-  private chef: ChefLike = new Chef();
+  private chef: ChefLike = new ChefModel();   // v1.1: the Sketchfab fatty chef with a moustache (built-in chef as fallback)
   private particles = new Particles();
   private menuVeg: Veggie[] = [];
   private match: Match | null = null;
