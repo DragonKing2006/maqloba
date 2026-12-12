@@ -7,8 +7,8 @@ build scripts, full-detail versions and previews. The lighter game-ready exports
 | Model | Where it is in the game | Game file | Sources here |
 |---|---|---|---|
 | **Potato** | Playable character | `public/assets/characters/potato/Maqlouba_Potato_Game.glb` | [`characters/potato/`](characters/potato/) (HD model + preview) |
-| **Eggplant** | Playable character | `public/assets/characters/eggplant/Eggplant_Game_ColorFixed.glb` | [`characters/eggplant/`](characters/eggplant/) (HD model + preview) |
-| **Cauliflower** | Playable character | `public/assets/characters/cauliflower/Maqlouba_Cauliflower_Game.glb` | [`characters/cauliflower/`](characters/cauliflower/) (HD model + preview) |
+| **Eggplant** | Playable character | `public/assets/characters/eggplant/Eggplant_Team_Toon.glb` | [`characters/eggplant/`](characters/eggplant/) (`eggplant.blend`; the earlier version is in `previous/`) |
+| **Cauliflower** | Playable character | `public/assets/characters/cauliflower/Cauliflower_Team_Toon.glb` | [`characters/cauliflower/`](characters/cauliflower/) (`cauliflower.blend`; the earlier version is in `previous/`) |
 | **Tatreez burlap bag** | The one escape bag (floor 2, then carried on your back) | `public/assets/models/hazards/escape_bag.glb` | [`burlap_bag/`](burlap_bag/) |
 | **Golden rice** | Floor 1: the rice mounds you walk around, and loose grains | `public/assets/models/props/rice.glb` | [`rice/`](rice/) |
 | **Salt** | Floor 2: salt spilled round the spice jars, and loose pinches | `public/assets/models/props/salt.glb` | [`salt/`](salt/) |
@@ -27,6 +27,11 @@ build scripts, full-detail versions and previews. The lighter game-ready exports
 | ![Low-poly cauliflower](cauliflower-lowpoly-rig/preview.png) | | |
 
 ## Rebuilding a model
+
+The toon eggplant and cauliflower are exported with `characters/export_toon_character.py`:
+`Blender -b eggplant.blend --python export_toon_character.py -- Eggplant_Team_Toon.glb`. It bakes the toon
+colours into plain colours (glTF can't carry Blender's toon shader), so re-run it after changing a colour ramp.
+
 
 The `build_*.py` scripts recreate each Blender scene. They clear the open scene first, so run them in a new file:
 Blender → Scripting → open the script → Run. To get the game file again, export the parts named in the table

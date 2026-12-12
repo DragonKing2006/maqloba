@@ -271,8 +271,9 @@ export function makePotato(): Veggie {
 interface ModelSpec { url: string; scale: number; ink: number; lid?: { y: number; z: number; r: number; color: number } }
 const MODELS: Record<Veg, ModelSpec> = {
   potato: { url: './assets/characters/potato/Maqlouba_Potato_Game.glb', scale: 0.62, ink: 0.022 },
-  eggplant: { url: './assets/characters/eggplant/Eggplant_Game_ColorFixed.glb', scale: 0.86, ink: 0.014, lid: { y: 1.71, z: -0.005, r: 0.3, color: 0x8f55b8 } },
-  cauliflower: { url: './assets/characters/cauliflower/Maqlouba_Cauliflower_Game.glb', scale: 0.64, ink: 0.005 },   // modelled face: keep the ink thin
+  // eggplant.blend / cauliflower.blend: toon colours baked in by the export, sized to the old models' screen height
+  eggplant: { url: './assets/characters/eggplant/Eggplant_Team_Toon.glb', scale: 0.58, ink: 0.014 },
+  cauliflower: { url: './assets/characters/cauliflower/Cauliflower_Team_Toon.glb', scale: 0.68, ink: 0.005 },   // modelled face: keep the ink thin
 };
 
 export async function fromModel(veg: Veg): Promise<Veggie | null> {
