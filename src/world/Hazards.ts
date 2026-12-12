@@ -207,9 +207,10 @@ export class BagView {
       // game's lights: use plain matte materials with the same textures and colours instead.
       const src = mm.material as THREE.MeshPhysicalMaterial;
       if (src.type === 'MeshPhysicalMaterial') {
-        mm.material = new THREE.MeshStandardMaterial({ name: src.name, map: src.map, color: src.color, roughness: Math.max(0.85, src.roughness), metalness: 0 });
+        mm.material = new THREE.MeshStandardMaterial({ name: src.name, map: src.map, color: src.color, roughness: Math.max(0.85, src.roughness), metalness: 0, side: THREE.DoubleSide });
         src.dispose();
       }
+      (mm.material as THREE.Material).side = THREE.DoubleSide;   // the ruffled top is single-sided cloth
       mm.castShadow = true; outlineWorld(mm, 0.018, 0xffc857);
     });
   }
