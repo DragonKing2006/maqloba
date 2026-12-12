@@ -63,7 +63,10 @@ export class Voice {
     if (!opts.force && now - (this.lastKey.get(key) ?? -99) < (opts.cooldown ?? 6)) return;
     this.lastKey.set(key, now);
     const options = LINES[key];
-    const n = Math.floor(Math.random() * options.length);
+    // Prefer the team's own recordings: if any variant of this moment is recorded, pick among those.
+    const recorded = options.map((_, i) => i).filter((i) => this.files.has(`${key}_${i + 1}.m4a`));
+    const pool = recorded.length ? recorded : options.map((_, i) => i);
+    const n = pool[Math.floor(Math.random() * pool.length)];
     const [ar, en] = options[n];
     const dur = 1.2 + ar.length * 0.07;
     this.busyUntil = now + dur + 0.6;
@@ -89,7 +92,10 @@ export class Voice {
       try { const r = await fetch(`./assets/audio/voice/ar-JO/${file}`); b = await ctx.decodeAudioData(await r.arrayBuffer()); this.buffers.set(file, b); }
       catch { return; }
     }
-    const src = ctx.createBufferSource(); src.buffer = b; src.connect(this.audio.buses.voice); src.start();
+    // level every recording to the same loudness
+    let peak = 0; const d = b.getChannelData(0); for (let i = 0; i < d.length; i += 4) peak = Math.max(peak, Math.abs(d[i]));
+    const g = ctx.createGain(); g.gain.value = peak > 0.01 ? Math.min(4, 0.9 / peak) : 1;
+    const src = ctx.createBufferSource(); src.buffer = b; src.connect(g); g.connect(this.audio.buses.voice); src.start();
   }
 
   stop() { if ('speechSynthesis' in window) speechSynthesis.cancel(); this.busyUntil = 0; }

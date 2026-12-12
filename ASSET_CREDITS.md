@@ -13,6 +13,7 @@ Developers: **Yousef Odeh, Yara Abbadi, Shahed Alkaddoumi, Salma Deiranieh**.
 | Cauliflower | `characters/cauliflower/Maqlouba_Cauliflower_Game.glb` | Playable. Same treatment; heavy upper lids droop to blink; default metallic material set to matte. HD source in `dev-assets/`. |
 | Golden Arabic مقلوبة logo | `branding/maqlouba_logo.png` (original: `references/maqlouba_logo_original.webp`) | Primary branding on the loading screen and main menu. Background cut out (edge flood-fill), resized to 1000 px. |
 | Key art (loading screen) | `branding/loading_keyart.webp` (original: `references/loading_keyart_original.webp`) | Full-bleed loading screen. Team-supplied; it appears to be AI-generated — check the jam's AI rules. It includes a framed portrait resembling a real person (the King of Jordan): per the original brief, confirm the team is happy to use that likeness. |
+| Chef voice (Jordanian Arabic) | `audio/voice/ar-JO/start_1, start_2, salt_3, fall_1, fall_2.m4a` | Recorded by Team Potato. Played instead of the browser voice for those lines; the remaining lines still use subtitles + the browser's Arabic voice until recorded. |
 | Sketches / previews | `references/*.png` | Modelling references (not shipped). |
 | Map layout, three-floor cooker, game design | — | Team Potato. |
 
@@ -56,7 +57,7 @@ Kenney UI Pack: only blue/green/grey/red/yellow skins exist; the custom kitchen-
 ## Requested but NOT obtained — manual download needed (nothing was invented in their place)
 | Asset | Why not | Manual URL | Destination if added |
 |---|---|---|---|
-| Team chef voice recordings | Must be recorded with the speaker's written permission | — | `public/assets/audio/voice/ar-JO/` (+ list in `lines.json`) |
+| Remaining chef voice lines (25 of 30) | Not recorded yet (5 are in) | — | `public/assets/audio/voice/ar-JO/<key>_<n>.m4a` (+ add to `lines.json`) |
 | Tiny Treats — Charming Kitchen; Cozy Kitchen Bits; Low Poly Kitchen Vol. 2; Low Poly Kitchen Kit Free Sampler; Quaternius Fantasy Props MegaKit | itch.io downloads need an in-browser session; not automated | the itch.io pages in the brief | `public/assets/models/kitchen/` or `props/` |
 | MorphCore Cooking Sound Library (Light); Outta This World "Free Kitchen Sounds" | itch.io session download | the itch.io pages in the brief | `public/assets/audio/cooking/` |
 | Kenney Food Kit, Platformer Kit, Impact Sounds, Foley Sounds, Music Loops, UI Pack RPG Expansion, Fantasy UI Borders | kenney.nl's download endpoint returns 403 to scripts; not found on OpenGameArt | https://kenney.nl/assets/… ("Continue without donating") | `models/props/`, `audio/sfx/`, `audio/music/`, `ui/` |
