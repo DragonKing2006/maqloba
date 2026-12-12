@@ -25,13 +25,15 @@ export class SaltField {
   private crystalGeo: THREE.BufferGeometry = new THREE.OctahedronGeometry(0.62, 1);
   private crystals: THREE.Mesh[] = [];
   readonly loading = this.useTeamCrystal();
-  // Team Potato's salt crystal (salt.blend) replaces the stand-in octahedron once it has loaded.
+  // Team Potato's four salt chunks (salt_chunks.blend, already game-sized) replace the stand-in octahedron;
+  // the falling crystals take them in turn.
+  private chunkGeos: THREE.BufferGeometry[] = [];
   private async useTeamCrystal() {
-    const m = await model('./assets/models/props/salt.glb'); const c = m?.getObjectByName('SaltCrystal') as THREE.Mesh | undefined;
-    if (!c) return;
-    const g = c.geometry.clone(); g.center(); g.computeBoundingSphere(); const k = 0.75 / g.boundingSphere!.radius; g.scale(k, k, k);
-    this.crystalGeo = g; this.crystals.forEach((x) => (x.geometry = g));
+    const m = await model('./assets/models/hazards/salt_chunks.glb'); if (!m) return;
+    this.chunkGeos = [0, 1, 2, 3].map((i) => (m.getObjectByName(`SaltChunk_${i}`) as THREE.Mesh | undefined)?.geometry).filter((g): g is THREE.BufferGeometry => !!g);
+    this.crystals.forEach((x, i) => this.chunkFor(x, i));
   }
+  private chunkFor(x: THREE.Mesh, i: number) { if (this.chunkGeos.length) { x.geometry = this.chunkGeos[i % this.chunkGeos.length]; x.scale.y = 1; } }
   private crystalMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.15, metalness: 0.05, emissive: 0x9fb6c8, emissiveIntensity: 0.25, flatShading: true });
 
   update(v: View, now: number) {
@@ -69,7 +71,7 @@ export class SaltField {
     const ring = new THREE.Mesh(new THREE.CircleGeometry(R, 40), this.ringMat); ring.rotation.x = -Math.PI / 2; ring.position.set(x, y + 0.01, z);
     const fill = new THREE.Mesh(new THREE.CircleGeometry(R * 0.85, 40), this.fillMat); fill.rotation.x = -Math.PI / 2; fill.position.set(x, y, z);
     const shadow = new THREE.Mesh(new THREE.CircleGeometry(0.9, 24), this.shadowMat.clone()); shadow.rotation.x = -Math.PI / 2; shadow.position.set(x, y + 0.02, z);
-    const crystal = new THREE.Mesh(this.crystalGeo, this.crystalMat); this.crystals.push(crystal); crystal.castShadow = true; crystal.scale.set(1, 1.25, 1); crystal.visible = false;
+    const crystal = new THREE.Mesh(this.crystalGeo, this.crystalMat); this.crystals.push(crystal); crystal.castShadow = true; crystal.scale.set(1, 1.25, 1); this.chunkFor(crystal, this.crystals.length - 1); crystal.visible = false;
     g.add(ring, fill, shadow, crystal);
     this.root.add(g);
     const o = { g, ring, fill, shadow, crystal, landed: false };

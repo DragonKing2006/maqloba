@@ -980,6 +980,12 @@
    "bytes": 87928,
    "source": "Team Potato (salt.blend)",
    "license": "Team Potato original (jam entry)"
+  },
+  {
+   "file": "assets/models/hazards/salt_chunks.glb",
+   "bytes": 23740,
+   "source": "Team Potato (salt_chunks.blend)",
+   "license": "Team Potato original (jam entry)"
   }
  ]
 }
