@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Maqlouba — 3D models</title>
+  <style>
+    /* Same fonts and colours as the game (files in public/assets/fonts). */
+    @font-face { font-family: 'Changa'; src: url('./assets/fonts/Changa.ttf'); font-weight: 200 800; }
+    @font-face { font-family: 'Cairo'; src: url('./assets/fonts/Cairo.ttf'); font-weight: 200 1000; }
+    :root { --bg: #1a110c; --panel: #2b1a10; --gold: #ffc857; --cream: #f6e7c8; --ink: #2a1a10; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--cream); font-family: 'Cairo', system-ui, sans-serif; }
+    header { display: flex; align-items: center; gap: 16px; padding: 18px 24px; border-bottom: 2px solid #ffc85733; }
+    header h1 { margin: 0; font-family: 'Changa', sans-serif; color: var(--gold); font-size: 28px; }
+    header p { margin: 0; opacity: .8; }
+    header a { margin-left: auto; color: var(--gold); font-weight: 700; }
+    main { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 20px; padding: 20px 24px; }
+    @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+    #viewer { position: sticky; top: 20px; align-self: start; background: radial-gradient(circle at 50% 40%, #4a3020, #1d130d 75%); border: 2px solid #ffc85755; border-radius: 18px; overflow: hidden; }
+    #viewer canvas { display: block; width: 100%; aspect-ratio: 1; cursor: grab; }
+    #info { padding: 14px 18px 18px; background: var(--panel); }
+    #info h2 { margin: 0 0 4px; font-family: 'Changa', sans-serif; color: var(--gold); }
+    #info p { margin: 4px 0; font-size: 14px; }
+    #info a { color: var(--gold); }
+    #hint { font-size: 12px; opacity: .65; }
+    section h3 { font-family: 'Changa', sans-serif; color: var(--gold); margin: 18px 0 10px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+    .card { background: var(--cream); color: var(--ink); border: 3px solid transparent; border-radius: 14px; padding: 8px; cursor: pointer; text-align: center; font-family: 'Changa', sans-serif; font-size: 14px; font-weight: 700; }
+    .card:hover { border-color: #ffc85799; }
+    .card.on { border-color: var(--gold); box-shadow: 0 0 0 3px #ffc85744; }
+    .card img { width: 100%; aspect-ratio: 1; background: #ead8b4; border-radius: 10px; display: block; margin-bottom: 6px; }
+    .card small { display: block; font-family: 'Cairo', sans-serif; font-weight: 600; opacity: .7; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>مقلوبة — MAQLOUBA · 3D models</h1>
+    <p>Every 3D model in the game. Click one, then drag to turn it, scroll to zoom.</p>
+    <a href="./index.html">Play the game →</a>
+  </header>
+  <main>
+    <div id="lists"></div>
+    <aside id="viewer">
+      <canvas id="view"></canvas>
+      <div id="info"><h2>Loading…</h2><p id="hint">Drag to turn · scroll to zoom</p></div>
+    </aside>
+  </main>
+  <script type="module" src="./src/gallery.ts"></script>
+</body>
+</html>

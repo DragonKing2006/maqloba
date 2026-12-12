@@ -189,9 +189,6 @@ h2, .btn, .floor, .banner b, .result-title, .title-en, .tagline, .card b, .toast
 @keyframes logo-float { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-8px) rotate(-1deg); } }
 @media (prefers-reduced-motion: reduce) { .logo { animation: none; } }
 
-/* loading screen: the team's key art, full-bleed, with the progress bar on a soft dark band */
-  background: linear-gradient(0deg, rgba(18, 13, 10, .92), rgba(18, 13, 10, .6) 60%, rgba(18, 13, 10, 0)); }
-
 /* credits: the developers */
 .credits .lead { font-size: 17px; text-align: center; }
 .credits h3 { margin: 4px 0 0; font-family: 'Changa', 'Cairo', sans-serif; letter-spacing: .14em; color: var(--gold); text-align: center; font-size: 15px; }

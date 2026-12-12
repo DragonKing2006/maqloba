@@ -27,9 +27,10 @@ export class Music {
 
   wantsMenuLoop = false;
   wanted: Track | null = null;
-  // Recorded CC0 Arabic-flavoured tracks (OpenGameArt): Desert Mystic on the menu, Caravan in play.
-  // When the cooker is nearly done ('chase') the live maqam Hijaz score takes over with drums.
-  private static REC: Partial<Record<Track, string>> = { menu: 'music/desert_mystic', game: 'music/caravan', final: 'music/caravan' };
+  // Recorded Arabic-flavoured tracks (OpenGameArt): Desert Mystic on the menu, Caravan in play, and when the
+  // cooker is nearly done ('chase') Clement Panchout's "Arabian Princess" (CC-BY 4.0, credited). The live maqam
+  // Hijaz score below only plays if a recording can't load.
+  private static REC: Partial<Record<Track, string>> = { menu: 'music/desert_mystic', game: 'music/caravan', chase: 'music/arabian_princess', final: 'music/caravan' };
 
   start(track: Track, force = false) {
     this.wanted = track;

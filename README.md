@@ -6,6 +6,16 @@ Three vegetables wake up inside a giant pressure cooker in a Jordanian kitchen. 
 Climb three floors, grab the only escape bag, and jump through the golden ring before you're cooked.
 Only the vegetable carrying the bag can escape — only one can win.
 
+![Potato, Eggplant, Cauliflower and the Chef](docs/characters/characters_lineup.png)
+
+| | |
+|---|---|
+| **Play** | [dragonking2006.github.io/maqloba](https://dragonking2006.github.io/maqloba/) |
+| **Game Design Document** | [docs/Maqlouba_Game_Design_Document.pdf](docs/Maqlouba_Game_Design_Document.pdf) |
+| **Characters** | [docs/characters/](docs/characters/) (potato, eggplant, cauliflower and the chef, transparent PNGs) |
+| **All 3D models** | [view them in 3D online](https://dragonking2006.github.io/maqloba/models.html) · download them from [3d-models/](3d-models/) · Blender sources in [team-models/](team-models/) |
+| **Music and its sources** | [docs/MUSIC.md](docs/MUSIC.md) |
+
 ## Run it
 
 ```bash

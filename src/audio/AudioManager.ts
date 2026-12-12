@@ -25,7 +25,7 @@ export const SAMPLE_FILES = [
   'sfx/victory/room_success', 'sfx/victory/escape_fanfare', 'sfx/victory/round_win', 'sfx/failure/defeat', 'sfx/failure/wrong_choice', 'sfx/failure/round_lose',
   'sfx/kenney/metalPot1', 'sfx/kenney/metalPot2', 'sfx/kenney/metalPot3', 'sfx/kenney/cloth1', 'sfx/kenney/cloth2', 'sfx/kenney/cloth3',
   'sfx/kenney/footstep00', 'sfx/kenney/footstep02', 'sfx/kenney/footstep04', 'sfx/kenney/footstep06', 'sfx/kenney/creak1',
-  'sfx/kenney/jingle_start', 'sfx/kenney/jingle_bag', 'music/caravan', 'music/desert_mystic',
+  'sfx/kenney/jingle_start', 'sfx/kenney/jingle_bag', 'music/caravan', 'music/desert_mystic', 'music/arabian_princess',
 ];
 const STEPS = ['sfx/kenney/footstep00', 'sfx/kenney/footstep02', 'sfx/kenney/footstep04', 'sfx/kenney/footstep06'];
 // Game sound name → sample variants, loudness, pitch range, bus, and whether the synth version is layered on top.

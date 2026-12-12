@@ -992,6 +992,12 @@
    "bytes": 1792272,
    "source": "Team Potato (maqluba_game.glb, build_maqluba_game.py)",
    "license": "Team Potato original (jam entry)"
+  },
+  {
+   "file": "assets/audio/music/arabian_princess.m4a",
+   "bytes": 1947187,
+   "source": "Clement Panchout (OpenGameArt: cinematic-arabian-princess)",
+   "license": "CC-BY 4.0"
   }
  ]
 }
